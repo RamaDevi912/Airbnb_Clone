@@ -4,15 +4,38 @@ import { Link } from 'react-router-dom';
 
 const ListingCard = ({ listing }) => {
   const { id, _id, type, price, rating, isGuestFavorite, image } = listing;
-  const [isLiked, setIsLiked] = useState(false);
+  const listingId = id || _id;
+  const [isLiked, setIsLiked] = useState(() => {
+    try {
+      const saved = localStorage.getItem('airbnb_wishlists');
+      const list = saved ? JSON.parse(saved) : [];
+      return list.includes(listingId);
+    } catch {
+      return false;
+    }
+  });
 
   const handleHeartClick = (e) => {
     e.preventDefault();
     e.stopPropagation();
-    setIsLiked(!isLiked);
+    try {
+      const saved = localStorage.getItem('airbnb_wishlists');
+      let list = saved ? JSON.parse(saved) : [];
+      let newLikedState = false;
+      if (list.includes(listingId)) {
+        list = list.filter(itemId => itemId !== listingId);
+      } else {
+        list.push(listingId);
+        newLikedState = true;
+      }
+      localStorage.setItem('airbnb_wishlists', JSON.stringify(list));
+      setIsLiked(newLikedState);
+      window.dispatchEvent(new CustomEvent('wishlist-updated'));
+    } catch (err) {
+      console.error('Error saving wishlist:', err);
+    }
   };
 
-  const listingId = id || _id;
   const isExperience = listing.isExperience || ['experiences', 'airbnb_originals', 'happening_today', 'experiences_this_weekend'].includes(listing.category);
   const isService = listing.category === 'Photography' || listing.isService;
   const targetPath = isService 

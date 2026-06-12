@@ -10,6 +10,8 @@ import ServicesHome from './pages/ServicesHome';
 import ServiceDetails from './pages/ServiceDetails';
 import SearchResults from './pages/SearchResults';
 import Inbox from './pages/Inbox';
+import Wishlists from './pages/Wishlists';
+import Trips from './pages/Trips';
 import './index.css';
 
 function App() {
@@ -24,6 +26,8 @@ function App() {
           <Route path="/" element={<Home />} />
           <Route path="/search" element={<SearchResults />} />
           <Route path="/inbox" element={<Inbox />} />
+          <Route path="/wishlists" element={<Wishlists />} />
+          <Route path="/trips" element={<Trips />} />
           <Route path="/listing/:id" element={<ListingDetails />} />
           <Route path="/experiences" element={<ExperiencesHome />} />
           <Route path="/experience/:id" element={<ExperienceDetails />} />

@@ -100,13 +100,15 @@ function ListingDetails() {
     }
 
     try {
+      const currentUser = JSON.parse(localStorage.getItem('airbnb_user') || 'null');
       setBookingStatus('loading');
       await createBooking({
         listingId: listing.id || id,
         where: listing.location,
         dates: `July ${selectedCheckIn}, 2026 to July ${selectedCheckOut}, 2026`,
         guests: `${guests} guests`,
-        totalPrice: `₹${grandTotal.toLocaleString('en-IN')}`
+        totalPrice: `₹${grandTotal.toLocaleString('en-IN')}`,
+        userEmail: currentUser ? currentUser.email : 'guest@airbnb-clone.com'
       });
       setBookingStatus('success');
     } catch (err) {

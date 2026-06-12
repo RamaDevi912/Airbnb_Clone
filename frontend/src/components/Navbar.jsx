@@ -273,8 +273,8 @@ const Navbar = () => {
                       Hello, <strong>{currentUser.name}</strong>
                     </div>
                     <Link to="/inbox" className="user-menu-item" style={{ display: 'block', textDecoration: 'none' }} onClick={() => setIsUserMenuOpen(false)}>Messages</Link>
-                    <button className="user-menu-item" onClick={() => { setIsUserMenuOpen(false); alert("Viewing trips..."); }}>Trips</button>
-                    <button className="user-menu-item" onClick={() => { setIsUserMenuOpen(false); alert("Opening wishlists..."); }}>Wishlists</button>
+                    <Link to="/trips" className="user-menu-item" style={{ display: 'block', textDecoration: 'none' }} onClick={() => setIsUserMenuOpen(false)}>Trips</Link>
+                    <Link to="/wishlists" className="user-menu-item" style={{ display: 'block', textDecoration: 'none' }} onClick={() => setIsUserMenuOpen(false)}>Wishlists</Link>
                     <div className="user-menu-divider"></div>
                     <button className="user-menu-item" onClick={() => { setIsUserMenuOpen(false); alert("Host your home guidelines..."); }}>Host your home</button>
                     <button className="user-menu-item" onClick={() => { setIsUserMenuOpen(false); alert("Opening account settings..."); }}>Account</button>
@@ -285,7 +285,7 @@ const Navbar = () => {
                       localStorage.removeItem('airbnb_user'); 
                       setCurrentUser(null);
                       alert("Logged out successfully.");
-                      if (location.pathname === '/inbox') {
+                      if (['/inbox', '/wishlists', '/trips'].includes(location.pathname)) {
                         navigate('/');
                       }
                     }}>Log out</button>

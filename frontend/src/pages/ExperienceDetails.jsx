@@ -124,13 +124,15 @@ function ExperienceDetails() {
 
     const totalGuests = adults + children + infants;
     try {
+      const currentUser = JSON.parse(localStorage.getItem('airbnb_user') || 'null');
       setBookingStatus('loading');
       await createBooking({
         listingId: listing.id || id,
         where: listing.location,
         dates: selectedSlot,
         guests: `${totalGuests} guests`,
-        totalPrice: basePriceText
+        totalPrice: basePriceText,
+        userEmail: currentUser ? currentUser.email : 'guest@airbnb-clone.com'
       });
       setBookingStatus('success');
     } catch (err) {

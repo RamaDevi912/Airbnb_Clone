@@ -58,6 +58,16 @@ export const createBooking = async (bookingData) => {
   }
 };
 
+export const getBookings = async (email) => {
+  try {
+    const response = await api.get('/api/bookings/', { params: { email } });
+    return response.data;
+  } catch (error) {
+    console.error('API Error in getBookings:', error);
+    throw error;
+  }
+};
+
 export const loginUser = async (userData) => {
   try {
     const response = await api.post('/api/users/login', userData);

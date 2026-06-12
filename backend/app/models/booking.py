@@ -10,6 +10,7 @@ class BookingModel(BaseModel):
     dates: str
     guests: str
     totalPrice: str
+    userEmail: Optional[str] = None
 
     model_config = {
         "populate_by_name": True,
@@ -19,7 +20,8 @@ class BookingModel(BaseModel):
                 "where": "Calangute, Goa",
                 "dates": "June 15 - June 17",
                 "guests": "2 guests",
-                "totalPrice": "₹14,003"
+                "totalPrice": "₹14,003",
+                "userEmail": "ramadevi@gmail.com"
             }
         }
     }

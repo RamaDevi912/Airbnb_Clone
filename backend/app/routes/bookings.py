@@ -6,9 +6,12 @@ from app.schemas.booking import BookingCreate
 
 router = APIRouter(prefix="/api/bookings", tags=["bookings"])
 
+from typing import List, Optional
+
 @router.get("/", response_model=List[BookingModel])
-async def get_bookings():
-    cursor = bookings_collection.find({})
+async def get_bookings(email: Optional[str] = None):
+    query = {"userEmail": email} if email else {}
+    cursor = bookings_collection.find(query)
     results = []
     async for document in cursor:
         results.append(document)

@@ -1,4 +1,5 @@
 from pydantic import BaseModel
+from typing import Optional
 
 class BookingCreate(BaseModel):
     listingId: str
@@ -6,3 +7,4 @@ class BookingCreate(BaseModel):
     dates: str
     guests: str
     totalPrice: str
+    userEmail: Optional[str] = None
