@@ -56,26 +56,28 @@ function Wishlists() {
   }
 
   return (
-    <div className="wishlists-page-container">
-      <h1 className="wishlists-page-title">Wishlists</h1>
+    <main className="main-content">
+      <div className="wishlists-page-container">
+        <h1 className="wishlists-page-title">Wishlists</h1>
 
-      {wishlistListings.length === 0 ? (
-        <div className="wishlists-empty-state">
-          <div className="empty-heart-circle">
-            <Heart size={48} fill="#ff385c" stroke="#ff385c" />
+        {wishlistListings.length === 0 ? (
+          <div className="wishlists-empty-state">
+            <div className="empty-heart-circle">
+              <Heart size={48} fill="#ff385c" stroke="#ff385c" />
+            </div>
+            <h2>Create your first wishlist</h2>
+            <p>As you search, click the heart icon on your favorite places or experiences to save them here.</p>
+            <Link to="/" className="find-stays-btn">Start exploring</Link>
           </div>
-          <h2>Create your first wishlist</h2>
-          <p>As you search, click the heart icon on your favorite places or experiences to save them here.</p>
-          <Link to="/" className="find-stays-btn">Start exploring</Link>
-        </div>
-      ) : (
-        <div className="wishlists-grid">
-          {wishlistListings.map(listing => (
-            <ListingCard key={listing.id || listing._id} listing={listing} />
-          ))}
-        </div>
-      )}
-    </div>
+        ) : (
+          <div className="wishlists-grid">
+            {wishlistListings.map(listing => (
+              <ListingCard key={listing.id || listing._id} listing={listing} />
+            ))}
+          </div>
+        )}
+      </div>
+    </main>
   );
 }
 

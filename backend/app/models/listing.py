@@ -26,6 +26,11 @@ class ListingModel(BaseModel):
     hostName: Optional[str] = "Yash"
     highlights: Optional[List[dict]] = None
     slots: Optional[List[dict]] = None
+    hostSub: Optional[str] = None
+    hostAvatar: Optional[str] = None
+    meetingPoint: Optional[str] = None
+    meetingLocation: Optional[str] = None
+    aboutMeBio: Optional[str] = None
 
     model_config = {
         "populate_by_name": True,

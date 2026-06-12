@@ -276,15 +276,15 @@ const Navbar = () => {
                     <Link to="/trips" className="user-menu-item" style={{ display: 'block', textDecoration: 'none' }} onClick={() => setIsUserMenuOpen(false)}>Trips</Link>
                     <Link to="/wishlists" className="user-menu-item" style={{ display: 'block', textDecoration: 'none' }} onClick={() => setIsUserMenuOpen(false)}>Wishlists</Link>
                     <div className="user-menu-divider"></div>
-                    <button className="user-menu-item" onClick={() => { setIsUserMenuOpen(false); alert("Host your home guidelines..."); }}>Host your home</button>
-                    <button className="user-menu-item" onClick={() => { setIsUserMenuOpen(false); alert("Opening account settings..."); }}>Account</button>
+                    <button className="user-menu-item" onClick={() => { setIsUserMenuOpen(false); window.showToast("Host your home guidelines..."); }}>Host your home</button>
+                    <button className="user-menu-item" onClick={() => { setIsUserMenuOpen(false); window.showToast("Opening account settings..."); }}>Account</button>
                     <div className="user-menu-divider"></div>
-                    <button className="user-menu-item" onClick={() => { setIsUserMenuOpen(false); alert("Help Centre details..."); }}>Help Centre</button>
+                    <button className="user-menu-item" onClick={() => { setIsUserMenuOpen(false); window.showToast("Help Centre details..."); }}>Help Centre</button>
                     <button className="user-menu-item" style={{ color: '#e53935' }} onClick={() => { 
                       setIsUserMenuOpen(false); 
                       localStorage.removeItem('airbnb_user'); 
                       setCurrentUser(null);
-                      alert("Logged out successfully.");
+                      window.showToast("Logged out successfully.");
                       if (['/inbox', '/wishlists', '/trips'].includes(location.pathname)) {
                         navigate('/');
                       }
@@ -292,10 +292,10 @@ const Navbar = () => {
                   </>
                 ) : (
                   <>
-                    <button className="user-menu-item" onClick={() => { setIsUserMenuOpen(false); alert("Opening Help Centre..."); }}>Help Centre</button>
+                    <button className="user-menu-item" onClick={() => { setIsUserMenuOpen(false); window.showToast("Opening Help Centre..."); }}>Help Centre</button>
                     <div 
                       className="user-menu-item become-host-special" 
-                      onClick={() => { setIsUserMenuOpen(false); alert("Redirecting to hosting options..."); }}
+                      onClick={() => { setIsUserMenuOpen(false); window.showToast("Redirecting to hosting options..."); }}
                     >
                       <div className="user-menu-host-text">
                         <span className="user-menu-host-title">Become a host</span>
@@ -307,8 +307,8 @@ const Navbar = () => {
                         className="user-menu-host-image" 
                       />
                     </div>
-                    <button className="user-menu-item" onClick={() => { setIsUserMenuOpen(false); alert("Referral code link copied!"); }}>Refer a host</button>
-                    <button className="user-menu-item" onClick={() => { setIsUserMenuOpen(false); alert("Finding co-hosts in your area..."); }}>Find a co-host</button>
+                    <button className="user-menu-item" onClick={() => { setIsUserMenuOpen(false); window.showToast("Referral code link copied!"); }}>Refer a host</button>
+                    <button className="user-menu-item" onClick={() => { setIsUserMenuOpen(false); window.showToast("Finding co-hosts in your area..."); }}>Find a co-host</button>
                     <div className="user-menu-divider"></div>
                     <button className="user-menu-item" style={{ fontWeight: 600 }} onClick={() => { setIsUserMenuOpen(false); setIsAuthModalOpen(true); }}>Log in or sign up</button>
                   </>

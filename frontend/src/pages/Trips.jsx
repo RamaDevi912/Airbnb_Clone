@@ -76,10 +76,11 @@ function Trips() {
   }
 
   return (
-    <div className="trips-page-container">
-      <h1 className="trips-page-title">Trips</h1>
-
-      {trips.length === 0 ? (
+    <main className="main-content">
+      <div className="trips-page-container">
+        <h1 className="trips-page-title">Trips</h1>
+  
+        {trips.length === 0 ? (
         <div className="trips-empty-state">
           <h2>No trips booked... yet!</h2>
           <p>Time to dust off your bags and start planning your next adventure.</p>
@@ -215,7 +216,8 @@ function Trips() {
           </div>
         </div>
       )}
-    </div>
+      </div>
+    </main>
   );
 }
 

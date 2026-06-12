@@ -1,8 +1,5 @@
-/* Wishlists page styling */
 .wishlists-page-container {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 120px 24px 40px;
+  padding: 40px 24px;
   font-family: Circular, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
 }
 
@@ -86,8 +83,26 @@
 /* Stays Grid */
 .wishlists-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-  gap: 24px;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 40px 24px;
+}
+
+@media (max-width: 1024px) {
+  .wishlists-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .wishlists-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .wishlists-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* Loading state */

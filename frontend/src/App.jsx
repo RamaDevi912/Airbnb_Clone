@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
@@ -14,7 +14,51 @@ import Wishlists from './pages/Wishlists';
 import Trips from './pages/Trips';
 import './index.css';
 
+function ToastContainer() {
+  const [toast, setToast] = useState(null);
+
+  useEffect(() => {
+    const handleShowToast = (e) => {
+      setToast(e.detail);
+    };
+
+    window.addEventListener('show-toast', handleShowToast);
+    
+    // Bind window.showToast global helper
+    window.showToast = (message) => {
+      window.dispatchEvent(new CustomEvent('show-toast', { detail: message }));
+    };
+
+    return () => {
+      window.removeEventListener('show-toast', handleShowToast);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!toast) return;
+    const timer = setTimeout(() => setToast(null), 3000);
+    return () => clearTimeout(timer);
+  }, [toast]);
+
+  if (!toast) return null;
+
+  return (
+    <div className="global-toast-message">
+      <span>{toast}</span>
+    </div>
+  );
+}
+
 function App() {
+  // Define initial window.showToast function just in case
+  useEffect(() => {
+    if (!window.showToast) {
+      window.showToast = (message) => {
+        window.dispatchEvent(new CustomEvent('show-toast', { detail: message }));
+      };
+    }
+  }, []);
+
   return (
     <Router>
       <div className="app-container">
@@ -37,6 +81,7 @@ function App() {
 
         {/* Footer */}
         <Footer />
+        <ToastContainer />
       </div>
     </Router>
   );

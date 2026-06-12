@@ -1,10 +1,6 @@
-/* Trips Page styling */
 .trips-page-container {
-  max-width: 1080px;
-  margin: 0 auto;
-  padding: 120px 24px 40px;
+  padding: 40px 24px;
   font-family: Circular, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
-  min-height: calc(100vh - 120px);
 }
 
 .trips-page-title {

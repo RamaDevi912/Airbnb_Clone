@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { Award, Briefcase, Calendar, MapPin, X, ArrowLeft, Heart, Share2 } from 'lucide-react';
+import { Award, Briefcase, Calendar, MapPin, X, ArrowLeft, Heart, Share2, ChevronLeft, ChevronRight } from 'lucide-react';
 import './ServiceDetails.css';
 
 // Rich details for all 12 photography listings
@@ -166,9 +166,55 @@ function ServiceDetails() {
   const navigate = useNavigate();
   const [isLiked, setIsLiked] = useState(false);
   const [selectedPackage, setSelectedPackage] = useState(null);
+  const [showToast, setShowToast] = useState(false);
+  const [lightboxImage, setLightboxImage] = useState(null);
 
   // Fallback to Samuel (s1) if the ID is not found in database
   const service = servicesDatabase[id] || servicesDatabase["s3"];
+
+  useEffect(() => {
+    const saved = localStorage.getItem('airbnb_wishlists');
+    const wishlistIds = saved ? JSON.parse(saved) : [];
+    setIsLiked(wishlistIds.includes(id));
+  }, [id]);
+
+  const handleToggleLike = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    const saved = localStorage.getItem('airbnb_wishlists');
+    let wishlistIds = saved ? JSON.parse(saved) : [];
+
+    if (wishlistIds.includes(id)) {
+      wishlistIds = wishlistIds.filter(item => item !== id);
+      setIsLiked(false);
+    } else {
+      wishlistIds.push(id);
+      setIsLiked(true);
+    }
+
+    localStorage.setItem('airbnb_wishlists', JSON.stringify(wishlistIds));
+    window.dispatchEvent(new Event('wishlist-updated'));
+  };
+
+  const handleShare = async () => {
+    const shareData = {
+      title: service?.title || 'Airbnb Service',
+      text: `Check out this service on Airbnb: ${service?.title || ''}`,
+      url: window.location.href
+    };
+
+    try {
+      if (navigator.share) {
+        await navigator.share(shareData);
+      } else {
+        await navigator.clipboard.writeText(window.location.href);
+        setShowToast(true);
+        setTimeout(() => setShowToast(false), 3000);
+      }
+    } catch (err) {
+      console.error('Error sharing:', err);
+    }
+  };
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -187,13 +233,13 @@ function ServiceDetails() {
           <span>Back to Services</span>
         </button>
         <div style={{ display: 'flex', gap: '16px' }}>
-          <button style={{ background: 'none', border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px', fontSize: '14px', fontWeight: 600 }} onClick={() => alert("Copied page link to clipboard!")}>
+          <button style={{ background: 'none', border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px', fontSize: '14px', fontWeight: 600 }} onClick={handleShare}>
             <Share2 size={16} />
             <span style={{ underline: 'none' }}>Share</span>
           </button>
-          <button style={{ background: 'none', border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px', fontSize: '14px', fontWeight: 600 }} onClick={() => setIsLiked(!isLiked)}>
+          <button style={{ background: 'none', border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px', fontSize: '14px', fontWeight: 600 }} onClick={handleToggleLike}>
             <Heart size={16} fill={isLiked ? "#FF385C" : "none"} stroke={isLiked ? "#FF385C" : "currentColor"} />
-            <span>Save</span>
+            <span>{isLiked ? 'Saved' : 'Save'}</span>
           </button>
         </div>
       </div>
@@ -202,7 +248,13 @@ function ServiceDetails() {
         {/* Left Column: Hero & Profile info */}
         <div className="service-hero-column">
           <div className="service-hero-image-wrapper">
-            <img src={service.image} alt={service.title} className="service-hero-image" />
+            <img 
+              src={service.image} 
+              alt={service.title} 
+              className="service-hero-image" 
+              style={{ cursor: 'pointer' }}
+              onClick={() => setLightboxImage(service.image)}
+            />
             <div className="service-host-avatar-wrapper">
               <img src={service.hostAvatar} alt="Robin" className="service-host-avatar" />
             </div>
@@ -230,7 +282,7 @@ function ServiceDetails() {
               </div>
             </div>
             <div className="cancellation-hint">Free cancellation up to 24 hours before slot</div>
-            <button className="show-dates-btn" onClick={() => alert("Calendar dates features coming soon!")}>
+            <button className="show-dates-btn" onClick={() => window.showToast("Calendar dates features coming soon!")}>
               Show dates
             </button>
           </div>
@@ -300,7 +352,13 @@ function ServiceDetails() {
             </button>
             
             <div className="package-modal-img-side">
-              <img src={selectedPackage.image} alt={selectedPackage.title} className="package-modal-img" />
+              <img 
+                src={selectedPackage.image} 
+                alt={selectedPackage.title} 
+                className="package-modal-img" 
+                style={{ cursor: 'pointer' }}
+                onClick={() => setLightboxImage(selectedPackage.image)}
+              />
             </div>
 
             <div className="package-modal-info-side">
@@ -320,11 +378,33 @@ function ServiceDetails() {
               </div>
 
               <div className="package-modal-footer">
-                <button className="show-dates-btn" style={{ width: '100%' }} onClick={() => alert("Dates schedule feature is coming soon!")}>
+                <button className="show-dates-btn" style={{ width: '100%' }} onClick={() => window.showToast("Dates schedule feature is coming soon!")}>
                   Show dates
                 </button>
               </div>
             </div>
+          </div>
+        </div>
+      )}
+
+      {showToast && (
+        <div className="toast-notification">
+          Link copied to clipboard!
+        </div>
+      )}
+
+      {lightboxImage && (
+        <div className="lightbox-backdrop" onClick={() => setLightboxImage(null)}>
+          <button className="lightbox-close-btn" onClick={() => setLightboxImage(null)}>
+            <X size={24} />
+          </button>
+          
+          <div className="lightbox-content-container" onClick={e => e.stopPropagation()}>
+            <img 
+              src={lightboxImage} 
+              alt="Service view detail" 
+              className="lightbox-image" 
+            />
           </div>
         </div>
       )}

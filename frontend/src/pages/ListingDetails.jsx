@@ -3,7 +3,8 @@ import { useParams, Link } from 'react-router-dom';
 import { getListingById, createBooking } from '../services/api';
 import { 
   Star, MapPin, Heart, Share2, Wifi, Tv, Wind, 
-  Car, Shield, ArrowLeft, Loader, Flame, CheckCircle, Calendar, Users, Trophy, Sparkles, AlertCircle
+  Car, Shield, ArrowLeft, Loader, Flame, CheckCircle, Calendar, Users, Trophy, Sparkles, AlertCircle,
+  Receipt, Printer, X, ChevronLeft, ChevronRight
 } from 'lucide-react';
 import './ListingDetails.css';
 
@@ -18,8 +19,69 @@ function ListingDetails() {
   const [selectedCheckOut, setSelectedCheckOut] = useState(null); // Date object or day number
   const [guests, setGuests] = useState('1');
   const [bookingStatus, setBookingStatus] = useState(null); // 'loading', 'success', 'error'
+  const [createdBooking, setCreatedBooking] = useState(null);
+  const [selectedReceiptTrip, setSelectedReceiptTrip] = useState(null);
+  const [activePhotoIndex, setActivePhotoIndex] = useState(null);
+  
+  const [isLiked, setIsLiked] = useState(false);
+  const [showToast, setShowToast] = useState(false);
+  
+  const [currentUser] = useState(() => {
+    const saved = localStorage.getItem('airbnb_user');
+    return saved ? JSON.parse(saved) : { name: 'Guest User', email: 'guest@airbnb-clone.com' };
+  });
+
+  const handlePrintReceipt = () => {
+    window.print();
+  };
   
   const calendarRef = useRef(null);
+
+  useEffect(() => {
+    if (!listing) return;
+    const saved = localStorage.getItem('airbnb_wishlists');
+    const wishlistIds = saved ? JSON.parse(saved) : [];
+    setIsLiked(wishlistIds.includes(listing.id || listing._id));
+  }, [listing]);
+
+  const handleToggleLike = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    const saved = localStorage.getItem('airbnb_wishlists');
+    let wishlistIds = saved ? JSON.parse(saved) : [];
+    const listingId = listing.id || listing._id;
+
+    if (wishlistIds.includes(listingId)) {
+      wishlistIds = wishlistIds.filter(id => id !== listingId);
+      setIsLiked(false);
+    } else {
+      wishlistIds.push(listingId);
+      setIsLiked(true);
+    }
+
+    localStorage.setItem('airbnb_wishlists', JSON.stringify(wishlistIds));
+    window.dispatchEvent(new Event('wishlist-updated'));
+  };
+
+  const handleShare = async () => {
+    const shareData = {
+      title: listing?.title || 'Airbnb Stay',
+      text: `Check out this stay on Airbnb: ${listing?.title || ''}`,
+      url: window.location.href
+    };
+
+    try {
+      if (navigator.share) {
+        await navigator.share(shareData);
+      } else {
+        await navigator.clipboard.writeText(window.location.href);
+        setShowToast(true);
+        setTimeout(() => setShowToast(false), 3000);
+      }
+    } catch (err) {
+      console.error('Error sharing:', err);
+    }
+  };
 
   useEffect(() => {
     const fetchDetails = async () => {
@@ -95,14 +157,14 @@ function ListingDetails() {
     if (!selectedCheckIn || !selectedCheckOut) {
       // Scroll to calendar
       calendarRef.current?.scrollIntoView({ behavior: 'smooth' });
-      alert('Please select check-in and check-out dates on the calendar first.');
+      window.showToast('Please select check-in and check-out dates on the calendar first.');
       return;
     }
 
     try {
       const currentUser = JSON.parse(localStorage.getItem('airbnb_user') || 'null');
       setBookingStatus('loading');
-      await createBooking({
+      const response = await createBooking({
         listingId: listing.id || id,
         where: listing.location,
         dates: `July ${selectedCheckIn}, 2026 to July ${selectedCheckOut}, 2026`,
@@ -110,6 +172,7 @@ function ListingDetails() {
         totalPrice: `₹${grandTotal.toLocaleString('en-IN')}`,
         userEmail: currentUser ? currentUser.email : 'guest@airbnb-clone.com'
       });
+      setCreatedBooking(response);
       setBookingStatus('success');
     } catch (err) {
       console.error(err);
@@ -183,24 +246,27 @@ function ListingDetails() {
             </span>
           </div>
           <div className="details-meta-right">
-            <button className="meta-action-btn" onClick={() => alert('Copied listing details link!')}><Share2 size={14} /> Share</button>
-            <button className="meta-action-btn"><Heart size={14} /> Save</button>
+            <button className="meta-action-btn" onClick={handleShare}><Share2 size={14} /> Share</button>
+            <button className="meta-action-btn" onClick={handleToggleLike}>
+              <Heart size={14} fill={isLiked ? "#ff385c" : "none"} stroke={isLiked ? "#ff385c" : "currentColor"} />
+              <span>{isLiked ? 'Saved' : 'Save'}</span>
+            </button>
           </div>
         </div>
       </div>
 
       {/* Image Gallery Grid (1 large, 4 small) */}
       <div className="details-image-grid" id="photos-section">
-        <div className="grid-large-photo">
+        <div className="grid-large-photo" style={{ cursor: 'pointer' }} onClick={() => setActivePhotoIndex(0)}>
           <img src={displayImages[0]} alt="Main listing view" />
         </div>
         <div className="grid-small-photos-container">
-          <div className="grid-small-photo"><img src={displayImages[1]} alt="Interior view" /></div>
-          <div className="grid-small-photo"><img src={displayImages[2]} alt="Kitchen view" /></div>
-          <div className="grid-small-photo"><img src={displayImages[3]} alt="Bathroom view" /></div>
-          <div className="grid-small-photo"><img src={displayImages[4]} alt="Bedroom view" /></div>
+          <div className="grid-small-photo" style={{ cursor: 'pointer' }} onClick={() => setActivePhotoIndex(1)}><img src={displayImages[1]} alt="Interior view" /></div>
+          <div className="grid-small-photo" style={{ cursor: 'pointer' }} onClick={() => setActivePhotoIndex(2)}><img src={displayImages[2]} alt="Kitchen view" /></div>
+          <div className="grid-small-photo" style={{ cursor: 'pointer' }} onClick={() => setActivePhotoIndex(3)}><img src={displayImages[3]} alt="Bathroom view" /></div>
+          <div className="grid-small-photo" style={{ cursor: 'pointer' }} onClick={() => setActivePhotoIndex(4)}><img src={displayImages[4]} alt="Bedroom view" /></div>
         </div>
-        <button className="show-all-photos-btn" onClick={() => alert('Showing all high-resolution images...')}>
+        <button className="show-all-photos-btn" onClick={() => setActivePhotoIndex(0)}>
           Show all photos
         </button>
       </div>
@@ -275,7 +341,7 @@ function ListingDetails() {
             <p className="description-text">
               {listing.description || "La Dolce villa is where sunshine, sea breeze, and a little everyday magic come together. Just five minutes from the local hotspots, this airy, light-filled home is perfect for slow mornings, beachy afternoons, and starry nights. Enjoy modern features, smart home fixtures, and complete access to private pools and terraces."}
             </p>
-            <button className="show-more-btn" onClick={() => alert("Expanding description details...")}>Show more</button>
+            <button className="show-more-btn" onClick={() => window.showToast("Expanding description details...")}>Show more</button>
           </div>
 
           <hr className="divider-line" />
@@ -355,7 +421,7 @@ function ListingDetails() {
                     <div 
                       key={`aug-${day}`} 
                       className="calendar-day-cell"
-                      onClick={() => alert("August booking is not open for selection yet!")}
+                      onClick={() => window.showToast("August booking is not open for selection yet!")}
                     >
                       {day}
                     </div>
@@ -391,7 +457,17 @@ function ListingDetails() {
                 <CheckCircle size={40} color="#27ae60" style={{ margin: '0 auto 12px auto' }} />
                 <h3 style={{ fontSize: '18px', fontWeight: 700, marginBottom: '8px' }}>Booking Confirmed!</h3>
                 <p style={{ fontSize: '13px', color: 'var(--text-light)', lineHeight: '1.4' }}>Your reservation is successful. Have an amazing trip!</p>
-                <button onClick={() => setBookingStatus(null)} className="reserve-button" style={{ marginTop: '16px' }}>Book another trip</button>
+                {createdBooking && (
+                  <button 
+                    onClick={() => setSelectedReceiptTrip(createdBooking)} 
+                    className="reserve-button" 
+                    style={{ marginTop: '16px', background: '#222222', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', width: '100%' }}
+                  >
+                    <Receipt size={16} />
+                    <span>Download Receipt</span>
+                  </button>
+                )}
+                <button onClick={() => setBookingStatus(null)} className="reserve-button" style={{ marginTop: '12px', background: 'transparent', color: '#222222', border: '1px solid #222222', width: '100%' }}>Book another trip</button>
               </div>
             ) : (
               <form onSubmit={handleBookingSubmit} className="booking-form">
@@ -483,7 +559,7 @@ function ListingDetails() {
         <p className="wreath-badge-subtitle">
           This home is in the top 10% of eligible listings based on ratings, reviews and reliability.
         </p>
-        <span className="wreath-badge-link" onClick={() => alert("Showing full ratings breakdown details...")}>Show all ratings</span>
+        <span className="wreath-badge-link" onClick={() => window.showToast("Showing full ratings breakdown details...")}>Show all ratings</span>
       </div>
 
       {/* Review Scroll filter tags */}
@@ -524,7 +600,7 @@ function ListingDetails() {
           <p className="review-body-text">
             Excellent!! No other words !! Had a peaceful time spent at the home. And super host Antara, supported with good inputs and suggestions as what to do. Well curated home with good attention to detail.
           </p>
-          <span className="show-more-btn" onClick={() => alert("Expanding review...")}>Show more</span>
+          <span className="show-more-btn" onClick={() => window.showToast("Expanding review...")}>Show more</span>
         </div>
 
         {/* Review 2 */}
@@ -551,12 +627,12 @@ function ListingDetails() {
           <p className="review-body-text">
             I came with a family of 7 with age ranging from 40 to 1 year infant. The place is really beautiful with a calm beach just about 400 mts. Kids enjoyed a lot since it was very close. The host Antara was super helpful with local food choices.
           </p>
-          <span className="show-more-btn" onClick={() => alert("Expanding review...")}>Show more</span>
+          <span className="show-more-btn" onClick={() => window.showToast("Expanding review...")}>Show more</span>
         </div>
       </div>
 
       <div className="show-all-reviews-btn-box">
-        <button className="show-all-reviews-btn" onClick={() => alert("Opening all reviews drawer...")}>
+        <button className="show-all-reviews-btn" onClick={() => window.showToast("Opening all reviews drawer...")}>
           Show all 40 reviews
         </button>
         <span className="reviews-work-link">How reviews work</span>
@@ -578,7 +654,123 @@ function ListingDetails() {
           ></iframe>
         </div>
       </div>
+      
+      {showToast && (
+        <div className="toast-notification">
+          Link copied to clipboard!
+        </div>
+      )}
 
+      {/* Booking Receipt Invoice Overlay Modal */}
+      {selectedReceiptTrip && (
+        <div className="receipt-modal-backdrop" onClick={() => setSelectedReceiptTrip(null)}>
+          <div className="receipt-modal-card" onClick={e => e.stopPropagation()}>
+            <button className="receipt-modal-close" onClick={() => setSelectedReceiptTrip(null)}>
+              <X size={18} />
+            </button>
+
+            {/* Print Section wrapper */}
+            <div className="receipt-print-section" id="printable-receipt">
+              <div className="receipt-brand-row">
+                <div className="brand-logo">
+                  <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" className="receipt-logo-svg">
+                    <path d="M16 1c2.008 0 3.463.963 4.751 3.269l.533 1.025c1.954 3.83 6.114 12.54 7.1 14.836l.145.353c.667 1.591.91 2.472.91 3.397 0 4.347-3.264 7.72-7.716 7.72a7.655 7.655 0 0 1-5.328-2.217l-.396-.406-.396.406A7.655 7.655 0 0 1 10.304 31C5.852 31 2.588 27.627 2.588 23.28c0-.925.243-1.806.91-3.397l.145-.353c.987-2.297 5.147-11.006 7.1-14.836l.533-1.025C12.537 1.963 13.992 1 16 1zm0 2c-1.239 0-2.053.539-3.042 2.303l-.52 1.001C10.75 9.615 6.643 18.214 5.67 20.479l-.151.368c-.569 1.357-.731 2.02-.731 2.433 0 3.149 2.29 5.52 5.516 5.52a5.626 5.626 0 0 0 4.05-1.782l.374-.383.94-.962.94.962.374.383a5.626 5.626 0 0 0 4.05 1.782c3.226 0 5.516-2.371 5.516-5.52 0-.413-.162-1.076-.731-2.433l-.151-.368c-.973-2.265-5.08-10.864-6.769-14.175l-.52-1.001C18.053 3.539 17.24 3 16 3zm0 10a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z" />
+                  </svg>
+                  <span className="logo-text">airbnb</span>
+                </div>
+                <div className="receipt-title-box">
+                  <h3>BOOKING RECEIPT</h3>
+                  <span>Receipt ID: ARB-{selectedReceiptTrip.id || selectedReceiptTrip._id || '99841'}</span>
+                </div>
+              </div>
+
+              <hr className="receipt-divider" />
+
+              <div className="receipt-details-grid">
+                <div className="details-block">
+                  <h4>Customer Information</h4>
+                  <p><strong>Name:</strong> {currentUser.name}</p>
+                  <p><strong>Email:</strong> {currentUser.email}</p>
+                </div>
+                <div className="details-block">
+                  <h4>Reservation Summary</h4>
+                  <p><strong>Property:</strong> {listing.title || listing.type}</p>
+                  <p><strong>Dates:</strong> {selectedReceiptTrip.dates}</p>
+                  <p><strong>Guests:</strong> {selectedReceiptTrip.guests}</p>
+                </div>
+              </div>
+
+              <hr className="receipt-divider" />
+
+              <div className="receipt-charges-table">
+                <div className="table-header-row">
+                  <span>Description</span>
+                  <span>Total</span>
+                </div>
+                <div className="table-row">
+                  <span>Accommodation / Service Fee</span>
+                  <span>{selectedReceiptTrip.totalPrice}</span>
+                </div>
+                <div className="table-row">
+                  <span>Local Occupancy Taxes & VAT</span>
+                  <span>Included</span>
+                </div>
+                <hr className="receipt-inner-divider" />
+                <div className="table-row grand-total-row">
+                  <span>Grand Total Paid (INR)</span>
+                  <span>{selectedReceiptTrip.totalPrice}</span>
+                </div>
+              </div>
+
+              <div className="receipt-footer-notes">
+                <p>Thank you for choosing Airbnb! This receipt is an official proof of payment. For cancellations, modifications, or support, please check our help desk page.</p>
+                <span>Airbnb India Private Limited, Mumbai, MH.</span>
+              </div>
+            </div>
+
+            <div className="receipt-action-footer">
+              <button className="receipt-print-action-btn" onClick={handlePrintReceipt}>
+                <Printer size={16} />
+                <span>Print or Save PDF</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {activePhotoIndex !== null && (
+        <div className="lightbox-backdrop" onClick={() => setActivePhotoIndex(null)}>
+          <button className="lightbox-close-btn" onClick={() => setActivePhotoIndex(null)}>
+            <X size={24} />
+          </button>
+          
+          <div className="lightbox-content-container" onClick={e => e.stopPropagation()}>
+            <button 
+              className="lightbox-nav-btn prev" 
+              onClick={() => setActivePhotoIndex(prev => (prev === 0 ? displayImages.length - 1 : prev - 1))}
+            >
+              <ChevronLeft size={24} />
+            </button>
+            
+            <img 
+              src={displayImages[activePhotoIndex]} 
+              alt={`View ${activePhotoIndex + 1}`} 
+              className="lightbox-image" 
+            />
+            
+            <button 
+              className="lightbox-nav-btn next" 
+              onClick={() => setActivePhotoIndex(prev => (prev === displayImages.length - 1 ? 0 : prev + 1))}
+            >
+              <ChevronRight size={24} />
+            </button>
+          </div>
+          
+          <div className="lightbox-counter">
+            {activePhotoIndex + 1} / {displayImages.length}
+          </div>
+        </div>
+      )}
     </div>
   );
 }

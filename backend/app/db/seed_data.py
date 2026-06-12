@@ -488,19 +488,40 @@ SEED_LISTINGS = [
     {
         "title": "Dharavi Slum Tour with Optional Dhobi ghat Laundry",
         "location": "Mumbai, Maharashtra",
-        "price": "From ₹600 / guest",
+        "price": "From ₹750 / guest",
         "rating": 4.96,
         "images": [
-            "https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=800&q=80"
+            "https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=800&q=80",
+            "https://images.unsplash.com/photo-1506461883276-594a12b11cf3?auto=format&fit=crop&w=800&q=80",
+            "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=800&q=80",
+            "https://images.unsplash.com/photo-1596422846543-75c6fc18a523?auto=format&fit=crop&w=800&q=80"
         ],
         "description": "Walk through active local businesses, potteries, recycling hubs, and the historic Dhobi Ghat laundry system.",
-        "guests": 1,
-        "bedrooms": 0,
-        "bathrooms": 0,
+        "guests": 1, "bedrooms": 0, "bathrooms": 0,
         "type": "Dharavi Slum Tour with Optional Dhobi ghat Laundry",
         "isGuestFavorite": False,
         "image": "https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=800&q=80",
-        "category": "experiences"
+        "category": "experiences",
+        "hostName": "Jeetu",
+        "hostSub": "Local guide",
+        "hostAvatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&h=150&fit=crop&q=80",
+        "meetingPoint": "Meet at Mumbai Central Station",
+        "meetingLocation": "Mumbai Central Railway Station, Mumbai, Maharashtra 400008",
+        "aboutMeBio": "I grew up in Dharavi and have lived here for over 25 years. I started this tour company to help show the entrepreneurial spirit of our community. I will take you to local leather workshops, clay pot factories, and show you how recycling actually works here.",
+        "isExperience": True,
+        "slots": [
+            {"time": "Tomorrow, 13 June, 9:30 am – 11:30 am", "spots": 9},
+            {"time": "Tomorrow, 13 June, 12:30 pm – 2:30 pm", "spots": 10},
+            {"time": "Tomorrow, 13 June, 4:00 pm – 6:00 pm", "spots": 10},
+            {"time": "Sunday, 14 June, 9:30 am – 11:30 am", "spots": 10},
+            {"time": "Sunday, 14 June, 12:30 pm – 2:30 pm", "spots": 8}
+        ],
+        "highlights": [
+            {"title": "Visit a working area", "description": "Meet locals engaged in various jobs.", "image": "https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=200&q=80"},
+            {"title": "See our daily lives", "description": "Talk about social issues and daily routines in the slum.", "image": "https://images.unsplash.com/photo-1506461883276-594a12b11cf3?auto=format&fit=crop&w=200&q=80"},
+            {"title": "View our homes", "description": "Experience the friendly and welcoming residential district.", "image": "https://images.unsplash.com/photo-1596422846543-75c6fc18a523?auto=format&fit=crop&w=200&q=80"},
+            {"title": "End with a new view", "description": "Depart with an understanding of the slum and its people.", "image": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=200&q=80"}
+        ]
     },
     {
         "title": "Mumbai Street Food and Local Market Tour",
@@ -508,16 +529,35 @@ SEED_LISTINGS = [
         "price": "From ₹1,240 / guest",
         "rating": 4.99,
         "images": [
-            "https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=800&q=80"
+            "https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=800&q=80",
+            "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=800&q=80",
+            "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=80",
+            "https://images.unsplash.com/photo-1476224203421-9ac39bcb3df1?auto=format&fit=crop&w=800&q=80"
         ],
         "description": "Taste Pav Bhaji, Vada Pav, and Bhel Puri while navigating historic markets.",
-        "guests": 1,
-        "bedrooms": 0,
-        "bathrooms": 0,
+        "guests": 1, "bedrooms": 0, "bathrooms": 0,
         "type": "Mumbai Street Food and Local Market Tour",
         "isGuestFavorite": False,
         "image": "https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=800&q=80",
-        "category": "experiences"
+        "category": "experiences",
+        "hostName": "Priya",
+        "hostSub": "Culinary Expert",
+        "hostAvatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&h=150&fit=crop&q=80",
+        "meetingPoint": "Meet outside Churchgate Station",
+        "meetingLocation": "Churchgate Railway Station, Maharshi Karve Rd, Churchgate, Mumbai 400020",
+        "aboutMeBio": "Hi, I'm Priya! I am a passionate home chef and food blogger. I have spent the last 8 years discovering the absolute best street food vendors in Mumbai. I look forward to taking you on a delicious journey through my favorite spots!",
+        "isExperience": True,
+        "slots": [
+            {"time": "Tomorrow, 13 June, 8:00 am – 11:00 am", "spots": 12},
+            {"time": "Tomorrow, 13 June, 3:00 pm – 6:00 pm", "spots": 10},
+            {"time": "Sunday, 14 June, 8:00 am – 11:00 am", "spots": 15},
+            {"time": "Sunday, 14 June, 3:00 pm – 6:00 pm", "spots": 8}
+        ],
+        "highlights": [
+            {"title": "Taste Vada Pav", "description": "Sample Mumbai's iconic street burger at the best local stalls.", "image": "https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=200&q=80"},
+            {"title": "Crawford Market visit", "description": "Explore the 150-year-old market filled with spices and local goods.", "image": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=200&q=80"},
+            {"title": "Bhel Puri by the sea", "description": "Enjoy Mumbai's tangy street snack at Marine Drive.", "image": "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=200&q=80"}
+        ]
     },
     {
         "title": "Bike Mumbai's Calm Streets at Sunrise",
@@ -525,16 +565,34 @@ SEED_LISTINGS = [
         "price": "From ₹1,000 / guest",
         "rating": 5.0,
         "images": [
-            "https://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&fit=crop&w=800&q=80"
+            "https://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&fit=crop&w=800&q=80",
+            "https://images.unsplash.com/photo-1571068316344-75bc76f77890?auto=format&fit=crop&w=800&q=80",
+            "https://images.unsplash.com/photo-1476480862126-209bfaa8edc8?auto=format&fit=crop&w=800&q=80",
+            "https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=800&q=80"
         ],
         "description": "Bike down Marine Drive and CSMT at the quietest hours of the morning.",
-        "guests": 1,
-        "bedrooms": 0,
-        "bathrooms": 0,
+        "guests": 1, "bedrooms": 0, "bathrooms": 0,
         "type": "Bike Mumbai's Calm Streets at Sunrise",
         "isGuestFavorite": False,
         "image": "https://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&fit=crop&w=800&q=80",
-        "category": "experiences"
+        "category": "experiences",
+        "hostName": "Arjun",
+        "hostSub": "Avid Cyclist & Historian",
+        "hostAvatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop&q=80",
+        "meetingPoint": "Meet at Gateway of India",
+        "meetingLocation": "Gateway of India, Colaba, Mumbai, Maharashtra 400001",
+        "aboutMeBio": "Hey, I'm Arjun! I've been cycling around South Mumbai since I was a kid. I love the history and architecture of our beautiful city, and sunrise is the absolute best time to explore the empty streets without the traffic.",
+        "isExperience": True,
+        "slots": [
+            {"time": "Tomorrow, 13 June, 6:00 am – 9:00 am", "spots": 8},
+            {"time": "Sunday, 14 June, 6:00 am – 9:00 am", "spots": 10},
+            {"time": "Monday, 15 June, 6:00 am – 9:00 am", "spots": 12}
+        ],
+        "highlights": [
+            {"title": "Sunrise at Marine Drive", "description": "Cycle along Queen's Necklace at golden hour.", "image": "https://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&fit=crop&w=200&q=80"},
+            {"title": "CSMT heritage stop", "description": "Admire the UNESCO World Heritage railway station.", "image": "https://images.unsplash.com/photo-1476480862126-209bfaa8edc8?auto=format&fit=crop&w=200&q=80"},
+            {"title": "Bandra-Worli Sea Link view", "description": "Cycle past the iconic cable bridge at dawn.", "image": "https://images.unsplash.com/photo-1571068316344-75bc76f77890?auto=format&fit=crop&w=200&q=80"}
+        ]
     },
     {
         "title": "Explore iconic sights Of Mumbai in Four Hours",
@@ -542,16 +600,35 @@ SEED_LISTINGS = [
         "price": "From ₹3,500 / guest",
         "rating": 4.99,
         "images": [
-            "https://images.unsplash.com/photo-1570168007204-dfb528c6958f?auto=format&fit=crop&w=800&q=80"
+            "https://images.unsplash.com/photo-1570168007204-dfb528c6958f?auto=format&fit=crop&w=800&q=80",
+            "https://images.unsplash.com/photo-1529253355930-ddbe423a2ac7?auto=format&fit=crop&w=800&q=80",
+            "https://images.unsplash.com/photo-1567157577867-05ccb1388e66?auto=format&fit=crop&w=800&q=80",
+            "https://images.unsplash.com/photo-1596422846543-75c6fc18a523?auto=format&fit=crop&w=800&q=80"
         ],
         "description": "Sightseeing Gateway of India, Haji Ali Dargah, and the Taj Mahal Palace.",
-        "guests": 1,
-        "bedrooms": 0,
-        "bathrooms": 0,
+        "guests": 1, "bedrooms": 0, "bathrooms": 0,
         "type": "Explore iconic sights Of Mumbai in Four Hours",
         "isGuestFavorite": False,
         "image": "https://images.unsplash.com/photo-1570168007204-dfb528c6958f?auto=format&fit=crop&w=800&q=80",
-        "category": "experiences"
+        "category": "experiences",
+        "hostName": "Rahul",
+        "hostSub": "Certified Tour Guide",
+        "hostAvatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&h=150&fit=crop&q=80",
+        "meetingPoint": "Meet at Taj Mahal Palace Hotel Lobby",
+        "meetingLocation": "Apollo Bandar, Colaba, Mumbai, Maharashtra 400001",
+        "aboutMeBio": "Namaste! I am Rahul, a certified history guide with a decade of hosting experience. I enjoy sharing the rich colonial history of Mumbai and showing you all the key architectural monuments in a compact, comfortable private tour.",
+        "isExperience": True,
+        "slots": [
+            {"time": "Tomorrow, 13 June, 9:00 am – 1:00 pm", "spots": 6},
+            {"time": "Tomorrow, 13 June, 2:00 pm – 6:00 pm", "spots": 8},
+            {"time": "Sunday, 14 June, 9:00 am – 1:00 pm", "spots": 10},
+            {"time": "Sunday, 14 June, 2:00 pm – 6:00 pm", "spots": 5}
+        ],
+        "highlights": [
+            {"title": "Gateway of India", "description": "Start your tour at this majestic colonial archway.", "image": "https://images.unsplash.com/photo-1570168007204-dfb528c6958f?auto=format&fit=crop&w=200&q=80"},
+            {"title": "Taj Mahal Palace Hotel", "description": "See the iconic hotel that has hosted world leaders.", "image": "https://images.unsplash.com/photo-1529253355930-ddbe423a2ac7?auto=format&fit=crop&w=200&q=80"},
+            {"title": "Haji Ali Dargah", "description": "Visit the stunning 15th-century mosque on the Arabian Sea.", "image": "https://images.unsplash.com/photo-1567157577867-05ccb1388e66?auto=format&fit=crop&w=200&q=80"}
+        ]
     },
     {
         "title": "Mumbai Morning Markets: Flowers, Fish, and More",
@@ -559,16 +636,34 @@ SEED_LISTINGS = [
         "price": "From ₹984 / guest",
         "rating": 4.95,
         "images": [
-            "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=800&q=80"
+            "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=800&q=80",
+            "https://images.unsplash.com/photo-1490818387583-1baba5e638af?auto=format&fit=crop&w=800&q=80",
+            "https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&w=800&q=80",
+            "https://images.unsplash.com/photo-1471193945509-9ad0617afabf?auto=format&fit=crop&w=800&q=80"
         ],
         "description": "Walk through Dadar Flower Market and Sasoon Docks at sunrise.",
-        "guests": 1,
-        "bedrooms": 0,
-        "bathrooms": 0,
+        "guests": 1, "bedrooms": 0, "bathrooms": 0,
         "type": "Mumbai Morning Markets: Flowers, Fish, and More",
         "isGuestFavorite": False,
         "image": "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=800&q=80",
-        "category": "experiences"
+        "category": "experiences",
+        "hostName": "Sunita",
+        "hostSub": "Local Photographer",
+        "hostAvatar": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=150&h=150&fit=crop&q=80",
+        "meetingPoint": "Meet at Dadar Station Plaza",
+        "meetingLocation": "Dadar Railway Station East, Dadar, Mumbai, Maharashtra 400014",
+        "aboutMeBio": "Hello! I am Sunita. I'm a professional photographer and morning market regular. I'll help you capture the vibrant colors of Dadar Flower Market and the bustling energy of the docks while sharing daily stories of the vendors.",
+        "isExperience": True,
+        "slots": [
+            {"time": "Tomorrow, 13 June, 5:30 am – 8:30 am", "spots": 10},
+            {"time": "Sunday, 14 June, 5:30 am – 8:30 am", "spots": 12},
+            {"time": "Monday, 15 June, 5:30 am – 8:30 am", "spots": 8}
+        ],
+        "highlights": [
+            {"title": "Dadar Flower Market", "description": "Witness the spectacular sea of marigolds and roses.", "image": "https://images.unsplash.com/photo-1490818387583-1baba5e638af?auto=format&fit=crop&w=200&q=80"},
+            {"title": "Sasoon Docks fish market", "description": "See fresh catch arrive and meet the local fishing community.", "image": "https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&w=200&q=80"},
+            {"title": "Breakfast at a local canteen", "description": "Enjoy freshly cooked Poha and Chai with market workers.", "image": "https://images.unsplash.com/photo-1471193945509-9ad0617afabf?auto=format&fit=crop&w=200&q=80"}
+        ]
     },
     {
         "title": "Explore Dharavi's hidden gems",
@@ -576,16 +671,34 @@ SEED_LISTINGS = [
         "price": "From ₹1,000 / guest",
         "rating": 4.96,
         "images": [
-            "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80"
+            "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80",
+            "https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=800&q=80",
+            "https://images.unsplash.com/photo-1506461883276-594a12b11cf3?auto=format&fit=crop&w=800&q=80",
+            "https://images.unsplash.com/photo-1596422846543-75c6fc18a523?auto=format&fit=crop&w=800&q=80"
         ],
         "description": "A unique community tour revealing industrial recycling setups and pottery squares.",
-        "guests": 1,
-        "bedrooms": 0,
-        "bathrooms": 0,
+        "guests": 1, "bedrooms": 0, "bathrooms": 0,
         "type": "Explore Dharavi's hidden gems",
         "isGuestFavorite": False,
         "image": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80",
-        "category": "experiences"
+        "category": "experiences",
+        "hostName": "Vikram",
+        "hostSub": "Community Activist",
+        "hostAvatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop&q=80",
+        "meetingPoint": "Meet at Mahim Junction East",
+        "meetingLocation": "Mahim Junction Railway Station, Mahim, Mumbai, Maharashtra 400016",
+        "aboutMeBio": "Hi, I am Vikram. I work with local non-profits in Dharavi to improve educational facilities. My tour focuses on highlighting the incredible community initiatives, local art projects, and the genuine hospitality of the residents.",
+        "isExperience": True,
+        "slots": [
+            {"time": "Tomorrow, 13 June, 10:00 am – 12:30 pm", "spots": 8},
+            {"time": "Tomorrow, 13 June, 2:00 pm – 4:30 pm", "spots": 10},
+            {"time": "Sunday, 14 June, 10:00 am – 12:30 pm", "spots": 12}
+        ],
+        "highlights": [
+            {"title": "Recycling hub", "description": "See how Dharavi processes 60% of Mumbai's recyclable waste.", "image": "https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=200&q=80"},
+            {"title": "Pottery square", "description": "Watch artisans craft clay pots using traditional techniques.", "image": "https://images.unsplash.com/photo-1506461883276-594a12b11cf3?auto=format&fit=crop&w=200&q=80"},
+            {"title": "Local leather workshop", "description": "Observe skilled workers creating leather goods for export.", "image": "https://images.unsplash.com/photo-1596422846543-75c6fc18a523?auto=format&fit=crop&w=200&q=80"}
+        ]
     },
     {
         "title": "Mumbai Night Tour with Hidden Gems by Car",
@@ -593,17 +706,36 @@ SEED_LISTINGS = [
         "price": "From ₹1,550 / guest",
         "rating": 5.0,
         "images": [
-            "https://images.unsplash.com/photo-1598928506311-c55ded91a20c?auto=format&fit=crop&w=800&q=80"
+            "https://images.unsplash.com/photo-1598928506311-c55ded91a20c?auto=format&fit=crop&w=800&q=80",
+            "https://images.unsplash.com/photo-1529253355930-ddbe423a2ac7?auto=format&fit=crop&w=800&q=80",
+            "https://images.unsplash.com/photo-1547994770-a5d45c8c3397?auto=format&fit=crop&w=800&q=80",
+            "https://images.unsplash.com/photo-1484821582734-6692f4347e0e?auto=format&fit=crop&w=800&q=80"
         ],
         "description": "Enjoy views of CST station and Queen's Necklace drive illuminated by night lights.",
-        "guests": 1,
-        "bedrooms": 0,
-        "bathrooms": 0,
+        "guests": 1, "bedrooms": 0, "bathrooms": 0,
         "type": "Mumbai Night Tour with Hidden Gems by Car",
         "isGuestFavorite": False,
         "image": "https://images.unsplash.com/photo-1598928506311-c55ded91a20c?auto=format&fit=crop&w=800&q=80",
-        "category": "experiences"
+        "category": "experiences",
+        "hostName": "Karan",
+        "hostSub": "Professional Chauffeur",
+        "hostAvatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&h=150&fit=crop&q=80",
+        "meetingPoint": "Hotel Pickup (South Mumbai)",
+        "meetingLocation": "Complimentary pickup from any hotel in South Mumbai",
+        "aboutMeBio": "Welcome to Mumbai at night! I am Karan. I have been driving tours for 12 years. I'll guide you through the city's illuminated landmarks in a clean air-conditioned car, making sure you get the best photos and local snacks safely.",
+        "isExperience": True,
+        "slots": [
+            {"time": "Tomorrow, 13 June, 7:00 pm – 10:00 pm", "spots": 6},
+            {"time": "Sunday, 14 June, 7:00 pm – 10:00 pm", "spots": 8},
+            {"time": "Monday, 15 June, 7:00 pm – 10:00 pm", "spots": 10}
+        ],
+        "highlights": [
+            {"title": "Queen's Necklace drive", "description": "See Marine Drive's stunning arc of street lights from a car.", "image": "https://images.unsplash.com/photo-1598928506311-c55ded91a20c?auto=format&fit=crop&w=200&q=80"},
+            {"title": "Illuminated CSMT station", "description": "Marvel at the UNESCO heritage building lit up at night.", "image": "https://images.unsplash.com/photo-1529253355930-ddbe423a2ac7?auto=format&fit=crop&w=200&q=80"},
+            {"title": "Bandra nightlife strip", "description": "Drive through Bandra's buzzing restaurant and bar scene.", "image": "https://images.unsplash.com/photo-1484821582734-6692f4347e0e?auto=format&fit=crop&w=200&q=80"}
+        ]
     },
+
 
     # 6. Homes in Karjat (7 listings)
     {
