@@ -1,11 +1,13 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Globe, Menu, User, X } from 'lucide-react';
-import { Link, useLocation } from 'react-router-dom';
+import { Globe, Menu, User, X, Search } from 'lucide-react';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import AuthModal from './AuthModal';
+import SearchBar from './SearchBar';
 import './Navbar.css';
 
 const Navbar = () => {
   const location = useLocation();
+  const navigate = useNavigate();
   const [isScrolled, setIsScrolled] = useState(false);
   const isHomePage = location.pathname === '/';
 
@@ -13,6 +15,7 @@ const Navbar = () => {
   const [isUserMenuOpen, setIsUserMenuOpen] = useState(false);
   const [isLangModalOpen, setIsLangModalOpen] = useState(false);
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
+  const [isSearchExpanded, setIsSearchExpanded] = useState(false);
   const [currentUser, setCurrentUser] = useState(() => {
     const saved = localStorage.getItem('airbnb_user');
     return saved ? JSON.parse(saved) : null;
@@ -48,6 +51,7 @@ const Navbar = () => {
         setIsScrolled(true);
       } else {
         setIsScrolled(false);
+        setIsSearchExpanded(false); // Close dropdown when scrolled back to top
       }
     };
     window.addEventListener('scroll', handleScroll);
@@ -112,7 +116,7 @@ const Navbar = () => {
     { name: 'Israeli new shekel', code: 'ILS', symbol: '₪' },
     { name: 'Japanese yen', code: 'JPY', symbol: '￥' },
     { name: 'Kazakhstani tenge', code: 'KZT', symbol: '₸' },
-    { name: 'Kenyan shilling', code: 'KES', symbol: 'KSh' },
+    { name: 'Kenyan shilling', code: 'KES', stroke: 'KSh' },
     { name: 'Malaysian ringgit', code: 'MYR', symbol: 'RM' },
     { name: 'Mexican peso', code: 'MXN', symbol: '$' },
     { name: 'Moroccan dirham', code: 'MAD', symbol: 'د.م.' },
@@ -150,64 +154,81 @@ const Navbar = () => {
         </div>
 
         <div className="navbar-center">
-          <div className="menu-tabs">
-            <Link 
-              to="/" 
-              className={`menu-tab ${location.pathname === '/' ? 'active' : ''}`}
-              style={{ textDecoration: 'none', color: 'inherit' }}
-            >
-              <div className="tab-icon-wrapper">
-                <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" className="tab-svg-icon-colored">
-                  <circle cx="12" cy="30" r="8" fill="#81C784" opacity="0.6" />
-                  <circle cx="12" cy="30" r="6" fill="#4CAF50" />
-                  <rect x="11" y="30" width="2" height="8" fill="#8B5A2B" />
-                  <rect x="18" y="22" width="22" height="16" fill="#ECEFF1" stroke="#222222" strokeWidth="1.8" strokeLinejoin="round" />
-                  <polygon points="15,22 29,10 43,22" fill="#90A4AE" stroke="#222222" strokeWidth="1.8" strokeLinejoin="round" />
-                  <rect x="25" y="29" width="6" height="9" fill="#FFB74D" stroke="#222222" strokeWidth="1.8" />
-                  <rect x="33" y="25" width="4" height="4" fill="#81D4FA" stroke="#222222" strokeWidth="1.5" />
-                </svg>
+          {isScrolled ? (
+            <div className="compact-search-pill-wrapper" onClick={() => setIsSearchExpanded(!isSearchExpanded)}>
+              <div className="compact-search-pill">
+                <span className="compact-search-text-bold">Anywhere</span>
+                <div className="compact-search-divider"></div>
+                <span className="compact-search-text-bold">Anytime</span>
+                <div className="compact-search-divider"></div>
+                <span className="compact-search-text-light">Add guests</span>
+                <div className="compact-search-icon-btn">
+                  <Search size={14} />
+                </div>
               </div>
-              <span className="tab-label">Homes</span>
-            </Link>
+            </div>
+          ) : (
+            <div className="menu-tabs-wrapper">
+              <div className="menu-tabs">
+                <Link 
+                  to="/" 
+                  className={`menu-tab ${location.pathname === '/' ? 'active' : ''}`}
+                  style={{ textDecoration: 'none', color: 'inherit' }}
+                >
+                  <div className="tab-icon-wrapper">
+                    <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" className="tab-svg-icon-colored">
+                      <circle cx="12" cy="30" r="8" fill="#81C784" opacity="0.6" />
+                      <circle cx="12" cy="30" r="6" fill="#4CAF50" />
+                      <rect x="11" y="30" width="2" height="8" fill="#8B5A2B" />
+                      <rect x="18" y="22" width="22" height="16" fill="#ECEFF1" stroke="#222222" strokeWidth="1.8" strokeLinejoin="round" />
+                      <polygon points="15,22 29,10 43,22" fill="#90A4AE" stroke="#222222" strokeWidth="1.8" strokeLinejoin="round" />
+                      <rect x="25" y="29" width="6" height="9" fill="#FFB74D" stroke="#222222" strokeWidth="1.8" />
+                      <rect x="33" y="25" width="4" height="4" fill="#81D4FA" stroke="#222222" strokeWidth="1.5" />
+                    </svg>
+                  </div>
+                  <span className="tab-label">Homes</span>
+                </Link>
 
-            <Link 
-              to="/experiences" 
-              className={`menu-tab ${location.pathname === '/experiences' ? 'active' : ''}`}
-              style={{ textDecoration: 'none', color: 'inherit' }}
-            >
-              <span className="badge-new">NEW</span>
-              <div className="tab-icon-wrapper">
-                <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" className="tab-svg-icon-colored">
-                  <path d="M24,4 C14.6,4 7,11.6 7,21 C7,27 12,33.5 17,37 L31,37 C36,33.5 41,27 41,21 C41,11.6 33.4,4 24,4 Z" fill="#FF385C" stroke="#222222" strokeWidth="1.8" strokeLinejoin="round" />
-                  <path d="M24,4 C19.5,4 15.5,11.6 15.5,21 C15.5,27.5 18.5,33.5 21,37 L27,37 C29.5,33.5 32.5,27.5 32.5,21 C32.5,11.6 28.5,4 24,4 Z" fill="#FFFFFF" stroke="#222222" strokeWidth="1.8" strokeLinejoin="round" />
-                  <path d="M24,4 C21.5,4 19.5,11.6 19.5,21 C19.5,27.5 22,33.5 23,37 L25,37 C26,33.5 28.5,27.5 28.5,21 C28.5,11.6 26.5,4 24,4 Z" fill="#FFC107" stroke="#222222" strokeWidth="1.8" strokeLinejoin="round" />
-                  <line x1="19" y1="37" x2="21" y2="42" stroke="#222222" strokeWidth="1.8" />
-                  <line x1="29" y1="37" x2="27" y2="42" stroke="#222222" strokeWidth="1.8" />
-                  <rect x="21" y="42" width="6" height="4" rx="1" fill="#A1887F" stroke="#222222" strokeWidth="1.8" />
-                </svg>
-              </div>
-              <span className="tab-label">Experiences</span>
-            </Link>
+                <Link 
+                  to="/experiences" 
+                  className={`menu-tab ${location.pathname === '/experiences' ? 'active' : ''}`}
+                  style={{ textDecoration: 'none', color: 'inherit' }}
+                >
+                  <span className="badge-new">NEW</span>
+                  <div className="tab-icon-wrapper">
+                    <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" className="tab-svg-icon-colored">
+                      <path d="M24,4 C14.6,4 7,11.6 7,21 C7,27 12,33.5 17,37 L31,37 C36,33.5 41,27 41,21 C41,11.6 33.4,4 24,4 Z" fill="#FF385C" stroke="#222222" strokeWidth="1.8" strokeLinejoin="round" />
+                      <path d="M24,4 C19.5,4 15.5,11.6 15.5,21 C15.5,27.5 18.5,33.5 21,37 L27,37 C29.5,33.5 32.5,27.5 32.5,21 C32.5,11.6 28.5,4 24,4 Z" fill="#FFFFFF" stroke="#222222" strokeWidth="1.8" strokeLinejoin="round" />
+                      <path d="M24,4 C21.5,4 19.5,11.6 19.5,21 C19.5,27.5 22,33.5 23,37 L25,37 C26,33.5 28.5,27.5 28.5,21 C28.5,11.6 26.5,4 24,4 Z" fill="#FFC107" stroke="#222222" strokeWidth="1.8" strokeLinejoin="round" />
+                      <line x1="19" y1="37" x2="21" y2="42" stroke="#222222" strokeWidth="1.8" />
+                      <line x1="29" y1="37" x2="27" y2="42" stroke="#222222" strokeWidth="1.8" />
+                      <rect x="21" y="42" width="6" height="4" rx="1" fill="#A1887F" stroke="#222222" strokeWidth="1.8" />
+                    </svg>
+                  </div>
+                  <span className="tab-label">Experiences</span>
+                </Link>
 
-            <Link 
-              to="/services" 
-              className={`menu-tab ${location.pathname === '/services' ? 'active' : ''}`}
-              style={{ textDecoration: 'none', color: 'inherit' }}
-            >
-              <span className="badge-new">NEW</span>
-              <div className="tab-icon-wrapper">
-                <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" className="tab-svg-icon-colored">
-                  <path d="M8,38 L40,38 A2,2 0 0,1 42,40 L42,41 A1,1 0 0,1 41,42 L7,42 A1,1 0 0,1 6,41 L6,40 A2,2 0 0,1 8,38 Z" fill="#37474F" stroke="#222222" strokeWidth="1.8" strokeLinejoin="round" />
-                  <rect x="10" y="35" width="28" height="3" fill="#FFD54F" stroke="#222222" strokeWidth="1.8" />
-                  <path d="M12,35 C12,22 17.3,16 24,16 C30.7,16 36,22 36,35 Z" fill="#CFD8DC" stroke="#222222" strokeWidth="1.8" strokeLinejoin="round" />
-                  <path d="M15,31 C15,24 18,20 21,19" fill="none" stroke="#FFFFFF" strokeWidth="2.5" stroke-linecap="round" />
-                  <circle cx="24" cy="12" r="3" fill="#FFD54F" stroke="#222222" strokeWidth="1.8" />
-                  <rect x="23" y="14" width="2" height="2" fill="#FFD54F" stroke="#222222" strokeWidth="1.8" />
-                </svg>
+                <Link 
+                  to="/services" 
+                  className={`menu-tab ${location.pathname === '/services' ? 'active' : ''}`}
+                  style={{ textDecoration: 'none', color: 'inherit' }}
+                >
+                  <span className="badge-new">NEW</span>
+                  <div className="tab-icon-wrapper">
+                    <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" className="tab-svg-icon-colored">
+                      <path d="M8,38 L40,38 A2,2 0 0,1 42,40 L42,41 A1,1 0 0,1 41,42 L7,42 A1,1 0 0,1 6,41 L6,40 A2,2 0 0,1 8,38 Z" fill="#37474F" stroke="#222222" strokeWidth="1.8" strokeLinejoin="round" />
+                      <rect x="10" y="35" width="28" height="3" fill="#FFD54F" stroke="#222222" strokeWidth="1.8" />
+                      <path d="M12,35 C12,22 17.3,16 24,16 C30.7,16 36,22 36,35 Z" fill="#CFD8DC" stroke="#222222" strokeWidth="1.8" strokeLinejoin="round" />
+                      <path d="M15,31 C15,24 18,20 21,19" fill="none" stroke="#FFFFFF" strokeWidth="2.5" stroke-linecap="round" />
+                      <circle cx="24" cy="12" r="3" fill="#FFD54F" stroke="#222222" strokeWidth="1.8" />
+                      <rect x="23" y="14" width="2" height="2" fill="#FFD54F" stroke="#222222" strokeWidth="1.8" />
+                    </svg>
+                  </div>
+                  <span className="tab-label">Services</span>
+                </Link>
               </div>
-              <span className="tab-label">Services</span>
-            </Link>
-          </div>
+            </div>
+          )}
         </div>
 
         <div className="navbar-right">
@@ -294,6 +315,35 @@ const Navbar = () => {
           </div>
         </div>
       </header>
+
+      {/* Search Backdrop Overlay */}
+      {isScrolled && isSearchExpanded && (
+        <div className="search-backdrop" onClick={() => setIsSearchExpanded(false)}></div>
+      )}
+
+      {/* Expanded Search Bar Dropdown */}
+      {isScrolled && isSearchExpanded && (
+        <div className="navbar-expanded-search-wrapper">
+          <div style={{ width: '100%', maxWidth: '850px' }}>
+            <SearchBar 
+              onSearch={(query) => {
+                setIsSearchExpanded(false);
+                if (location.pathname !== '/search') {
+                  const params = new URLSearchParams();
+                  if (query.where) params.set('where', query.where);
+                  if (query.when) params.set('when', query.when);
+                  if (query.who) params.set('who', query.who);
+                  navigate(`/search?${params.toString()}`);
+                } else {
+                  window.dispatchEvent(new CustomEvent('global-search', { detail: query }));
+                }
+              }}
+              isExperienceMode={location.pathname === '/experiences'}
+              isServiceMode={location.pathname === '/services'}
+            />
+          </div>
+        </div>
+      )}
 
       {/* Auth Modal popup */}
       {isAuthModalOpen && (

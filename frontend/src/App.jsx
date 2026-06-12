@@ -8,6 +8,7 @@ import ExperiencesHome from './pages/ExperiencesHome';
 import ExperienceDetails from './pages/ExperienceDetails';
 import ServicesHome from './pages/ServicesHome';
 import ServiceDetails from './pages/ServiceDetails';
+import SearchResults from './pages/SearchResults';
 import './index.css';
 
 function App() {
@@ -20,6 +21,7 @@ function App() {
         {/* Dynamic Route Pages */}
         <Routes>
           <Route path="/" element={<Home />} />
+          <Route path="/search" element={<SearchResults />} />
           <Route path="/listing/:id" element={<ListingDetails />} />
           <Route path="/experiences" element={<ExperiencesHome />} />
           <Route path="/experience/:id" element={<ExperienceDetails />} />

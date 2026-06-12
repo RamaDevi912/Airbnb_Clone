@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import SearchBar from '../components/SearchBar';
 import ListingRow from '../components/ListingRow';
 import { ListingRowSkeleton } from '../components/ListingSkeleton';
@@ -6,6 +7,7 @@ import { getListings } from '../services/api';
 import { Tag } from 'lucide-react';
 
 function Home() {
+  const navigate = useNavigate();
   const [listings, setListings] = useState([]);
   const [searchQuery, setSearchQuery] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
@@ -31,8 +33,21 @@ function Home() {
   }, [searchQuery]);
 
   const handleSearch = (query) => {
-    setSearchQuery(query);
+    const params = new URLSearchParams();
+    if (query.where) params.set('where', query.where);
+    if (query.when) params.set('when', query.when);
+    if (query.who) params.set('who', query.who);
+    navigate(`/search?${params.toString()}`);
   };
+
+  // Listen for global searches from the scrolled navbar
+  useEffect(() => {
+    const handleGlobalSearch = (event) => {
+      setSearchQuery(event.detail);
+    };
+    window.addEventListener('global-search', handleGlobalSearch);
+    return () => window.removeEventListener('global-search', handleGlobalSearch);
+  }, []);
 
   const categories = [
     { key: 'goa', title: "Popular homes in North Goa" },

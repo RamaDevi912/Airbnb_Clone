@@ -262,6 +262,15 @@ function ServicesHome() {
 
   const selectedCategoryData = categories.find(c => c.key === activeCategory);
 
+  // Listen for global searches from the scrolled navbar
+  React.useEffect(() => {
+    const handleGlobalSearch = (event) => {
+      handleSearch(event.detail);
+    };
+    window.addEventListener('global-search', handleGlobalSearch);
+    return () => window.removeEventListener('global-search', handleGlobalSearch);
+  }, []);
+
   return (
     <div className="services-page-container">
       {/* Centered Search Bar */}

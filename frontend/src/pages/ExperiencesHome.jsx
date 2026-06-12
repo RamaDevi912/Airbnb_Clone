@@ -37,6 +37,15 @@ function ExperiencesHome() {
     setSearchQuery(query);
   };
 
+  // Listen for global searches from the scrolled navbar
+  useEffect(() => {
+    const handleGlobalSearch = (event) => {
+      setSearchQuery(event.detail);
+    };
+    window.addEventListener('global-search', handleGlobalSearch);
+    return () => window.removeEventListener('global-search', handleGlobalSearch);
+  }, []);
+
   const categories = [
     { key: 'experiences', title: "Popular experiences in Mumbai" },
     { key: 'airbnb_originals', title: "Airbnb Originals" },
