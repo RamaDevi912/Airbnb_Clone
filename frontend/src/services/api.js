@@ -12,6 +12,10 @@ export const getListings = async (searchParams = {}) => {
     const params = {};
     let endpoint = '/api/listings/';
 
+    if (searchParams.category) {
+      params.category = searchParams.category;
+    }
+
     // Switch to search endpoint if search queries exist
     if (searchParams.where || searchParams.who) {
       endpoint = '/api/listings/search';
@@ -50,6 +54,36 @@ export const createBooking = async (bookingData) => {
     return response.data;
   } catch (error) {
     console.error('API Error in createBooking:', error);
+    throw error;
+  }
+};
+
+export const loginUser = async (userData) => {
+  try {
+    const response = await api.post('/api/users/login', userData);
+    return response.data;
+  } catch (error) {
+    console.error('API Error in loginUser:', error);
+    throw error;
+  }
+};
+
+export const getMessages = async (email) => {
+  try {
+    const response = await api.get('/api/messages/', { params: { email } });
+    return response.data;
+  } catch (error) {
+    console.error('API Error in getMessages:', error);
+    throw error;
+  }
+};
+
+export const sendMessage = async (messageData) => {
+  try {
+    const response = await api.post('/api/messages/', messageData);
+    return response.data;
+  } catch (error) {
+    console.error('API Error in sendMessage:', error);
     throw error;
   }
 };

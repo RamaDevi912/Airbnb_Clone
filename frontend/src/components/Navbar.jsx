@@ -272,7 +272,7 @@ const Navbar = () => {
                     <div style={{ padding: '12px 16px', fontSize: '13px', color: 'var(--text-light)', borderBottom: '1px solid var(--border-light)' }}>
                       Hello, <strong>{currentUser.name}</strong>
                     </div>
-                    <button className="user-menu-item" onClick={() => { setIsUserMenuOpen(false); alert("Opening messages..."); }}>Messages</button>
+                    <Link to="/inbox" className="user-menu-item" style={{ display: 'block', textDecoration: 'none' }} onClick={() => setIsUserMenuOpen(false)}>Messages</Link>
                     <button className="user-menu-item" onClick={() => { setIsUserMenuOpen(false); alert("Viewing trips..."); }}>Trips</button>
                     <button className="user-menu-item" onClick={() => { setIsUserMenuOpen(false); alert("Opening wishlists..."); }}>Wishlists</button>
                     <div className="user-menu-divider"></div>
@@ -285,6 +285,9 @@ const Navbar = () => {
                       localStorage.removeItem('airbnb_user'); 
                       setCurrentUser(null);
                       alert("Logged out successfully.");
+                      if (location.pathname === '/inbox') {
+                        navigate('/');
+                      }
                     }}>Log out</button>
                   </>
                 ) : (

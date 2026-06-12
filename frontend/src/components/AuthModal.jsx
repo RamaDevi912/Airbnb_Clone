@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { X } from 'lucide-react';
+import { loginUser } from '../services/api';
 import './AuthModal.css';
 
 const AuthModal = ({ onClose, onLoginSuccess }) => {
@@ -24,31 +25,43 @@ const AuthModal = ({ onClose, onLoginSuccess }) => {
     }
   ];
 
-  const handleContinue = (e) => {
+  const handleContinue = async (e) => {
     e.preventDefault();
     if (!inputValue) {
       alert('Please enter a valid phone number or email.');
       return;
     }
-    // Simulate generic login/signup
-    const genericUser = {
-      name: inputValue.split('@')[0] || 'User',
-      email: inputValue.includes('@') ? inputValue : `${inputValue}@phone.com`,
-      avatar: 'https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?auto=format&fit=crop&w=80&h=80&q=80'
-    };
-    localStorage.setItem('airbnb_user', JSON.stringify(genericUser));
-    onLoginSuccess(genericUser);
-    onClose();
+    try {
+      const userPayload = {
+        name: inputValue.split('@')[0] || 'User',
+        email: inputValue.includes('@') ? inputValue : `${inputValue}@phone.com`,
+        avatar: 'https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?auto=format&fit=crop&w=80&h=80&q=80'
+      };
+      // Register or login in database
+      const dbUser = await loginUser(userPayload);
+      localStorage.setItem('airbnb_user', JSON.stringify(dbUser));
+      onLoginSuccess(dbUser);
+      onClose();
+    } catch (err) {
+      console.error('Login failed:', err);
+      alert('Login failed. Please check if your backend server is running.');
+    }
   };
 
   const handleGoogleClick = () => {
     setStep('google-select');
   };
 
-  const handleAccountSelect = (account) => {
-    localStorage.setItem('airbnb_user', JSON.stringify(account));
-    onLoginSuccess(account);
-    onClose();
+  const handleAccountSelect = async (account) => {
+    try {
+      const dbUser = await loginUser(account);
+      localStorage.setItem('airbnb_user', JSON.stringify(dbUser));
+      onLoginSuccess(dbUser);
+      onClose();
+    } catch (err) {
+      console.error('Google login failed:', err);
+      alert('Google login failed. Please check if your backend server is running.');
+    }
   };
 
   return (

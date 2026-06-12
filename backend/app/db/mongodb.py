@@ -11,3 +11,5 @@ db = client.get_database("airbnb_clone")
 
 listings_collection = db.get_collection("listings")
 bookings_collection = db.get_collection("bookings")
+users_collection = db.get_collection("users")
+messages_collection = db.get_collection("messages")

@@ -9,6 +9,7 @@ import ExperienceDetails from './pages/ExperienceDetails';
 import ServicesHome from './pages/ServicesHome';
 import ServiceDetails from './pages/ServiceDetails';
 import SearchResults from './pages/SearchResults';
+import Inbox from './pages/Inbox';
 import './index.css';
 
 function App() {
@@ -22,6 +23,7 @@ function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/search" element={<SearchResults />} />
+          <Route path="/inbox" element={<Inbox />} />
           <Route path="/listing/:id" element={<ListingDetails />} />
           <Route path="/experiences" element={<ExperiencesHome />} />
           <Route path="/experience/:id" element={<ExperienceDetails />} />

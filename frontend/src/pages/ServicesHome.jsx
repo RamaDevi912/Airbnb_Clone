@@ -1,6 +1,7 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import SearchBar from '../components/SearchBar';
 import ListingCard from '../components/ListingCard';
+import { getListings } from '../services/api';
 import { Tag, Compass } from 'lucide-react';
 import './ServicesHome.css';
 
@@ -91,129 +92,24 @@ function ServicesHome() {
     }
   ];
 
-  // 12 Photography listings matching exact values from screenshot
-  const photographyListings = [
-    {
-      id: "s1",
-      title: "Photo shoot in Mumbai by Samuel",
-      type: "Photo shoot in Mumbai by Samuel",
-      price: "From ₹7,200 / guest",
-      rating: 5.0,
-      image: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=600&q=80",
-      isGuestFavorite: true,
-      category: "Photography"
-    },
-    {
-      id: "s2",
-      title: "Get captured with Kaptured Souls by Ayushi",
-      type: "Get captured with Kaptured Souls by Ayushi",
-      price: "From ₹5,501 / group",
-      rating: 4.9,
-      image: "https://images.unsplash.com/photo-1520859090588-19d54f3af3c6?auto=format&fit=crop&w=600&q=80",
-      isGuestFavorite: false,
-      category: "Photography"
-    },
-    {
-      id: "s3",
-      title: "Event and wedding portraits by Robin",
-      type: "Event and wedding portraits by Robin",
-      price: "From ₹8,000 / guest",
-      rating: 4.8,
-      image: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=600&q=80",
-      isGuestFavorite: false,
-      category: "Photography"
-    },
-    {
-      id: "s4",
-      title: "Commercial photos and videos by Chitrafeet",
-      type: "Commercial photos and videos by Chitrafeet",
-      price: "From ₹15,000 / group",
-      rating: 4.95,
-      image: "https://images.unsplash.com/photo-1616469829581-73993eb86b02?auto=format&fit=crop&w=600&q=80",
-      isGuestFavorite: true,
-      category: "Photography"
-    },
-    {
-      id: "s5",
-      title: "Mumbai Photo Session Cinematic Portraits",
-      type: "Mumbai Photo Session Cinematic Portraits",
-      price: "From ₹2,800 / guest",
-      rating: 4.75,
-      image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80",
-      isGuestFavorite: false,
-      category: "Photography"
-    },
-    {
-      id: "s6",
-      title: "Creative Candid Photography by Abinash",
-      type: "Creative Candid Photography by Abinash",
-      price: "From ₹4,999 / group",
-      rating: 5.0,
-      image: "https://images.unsplash.com/photo-1554080353-a576cf803bda?auto=format&fit=crop&w=600&q=80",
-      isGuestFavorite: true,
-      category: "Photography"
-    },
-    {
-      id: "s7",
-      title: "Holistic yoga class by Manoj",
-      type: "Holistic yoga class by Manoj",
-      price: "From ₹1,200 / guest",
-      rating: 5.0,
-      image: "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=600&q=80",
-      isGuestFavorite: false,
-      category: "Photography"
-    },
-    {
-      id: "s8",
-      title: "Paperrose Art Studio Photos for all occasions",
-      type: "Paperrose Art Studio Photos for all occasions",
-      price: "From ₹9,600 / guest",
-      rating: 4.9,
-      image: "https://images.unsplash.com/photo-1460661419201-fd4cecdf8a8b?auto=format&fit=crop&w=600&q=80",
-      isGuestFavorite: false,
-      category: "Photography"
-    },
-    {
-      id: "s9",
-      title: "Strength and mobility training by Shane",
-      type: "Strength and mobility training by Shane",
-      price: "From ₹480 / guest",
-      rating: 4.98,
-      image: "https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=600&q=80",
-      isGuestFavorite: false,
-      category: "Photography"
-    },
-    {
-      id: "s10",
-      title: "Intimate, raw, honest photos by Bhagyashree",
-      type: "Intimate, raw, honest photos by Bhagyashree",
-      price: "From ₹15,000 / group",
-      rating: 5.0,
-      image: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80",
-      isGuestFavorite: false,
-      category: "Photography"
-    },
-    {
-      id: "s11",
-      title: "Luxury Photography, Video & Drone Service by Emeka",
-      type: "Luxury Photography, Video & Drone Service by Emeka",
-      price: "From ₹16,000 / guest",
-      rating: 4.85,
-      image: "https://images.unsplash.com/photo-1508962914676-134849a727f0?auto=format&fit=crop&w=600&q=80",
-      isGuestFavorite: false,
-      category: "Photography"
-    },
-    {
-      id: "s12",
-      title: "Portrait and fashion shoots by Mayur",
-      type: "Portrait and fashion shoots by Mayur",
-      price: "From ₹4,000 / guest",
-      rating: 4.9,
-      image: "https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=600&q=80",
-      isGuestFavorite: false,
-      category: "Photography"
-    }
-  ];
+  // Fetch Photography listings dynamically from MongoDB database
+  const [photographyListings, setPhotographyListings] = useState([]);
+  const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchPhotographyListings = async () => {
+      try {
+        setIsLoading(true);
+        const data = await getListings({ category: 'Photography' });
+        setPhotographyListings(data);
+      } catch (err) {
+        console.error('Error fetching photography listings:', err);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+    fetchPhotographyListings();
+  }, []);
 
   const getawayCategories = {
     'Popular': [
