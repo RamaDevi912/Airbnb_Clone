@@ -1,0 +1,63 @@
+import React, { useState } from 'react';
+import { Heart, Star } from 'lucide-react';
+import { Link } from 'react-router-dom';
+
+const ListingCard = ({ listing }) => {
+  const { id, _id, type, price, rating, isGuestFavorite, image } = listing;
+  const [isLiked, setIsLiked] = useState(false);
+
+  const handleHeartClick = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setIsLiked(!isLiked);
+  };
+
+  const listingId = id || _id;
+
+  return (
+    <Link to={`/listing/${listingId}`} className="listing-card-link">
+      <div className="listing-card">
+
+        {/* IMAGE */}
+        <div className="image-container">
+          <img src={image} alt={type} className="listing-image" />
+
+          {isGuestFavorite && (
+            <div className="guest-favorite-badge">
+              Guest favorite
+            </div>
+          )}
+
+          <button
+            onClick={handleHeartClick}
+            className="heart-button"
+          >
+            <Heart
+              size={22}
+              fill={isLiked ? "#FF385C" : "none"}
+              stroke={isLiked ? "#FF385C" : "#ffffff"}
+              strokeWidth={2}
+            />
+          </button>
+        </div>
+
+        {/* DETAILS */}
+        <div className="listing-details">
+          <div className="listing-header">
+            <h3 className="listing-title">{type}</h3>
+
+            <span className="listing-rating-inline">
+              <Star size={12} fill="currentColor" />
+              {rating?.toFixed(2)}
+            </span>
+          </div>
+
+          <p className="listing-price">{price}</p>
+        </div>
+
+      </div>
+    </Link>
+  );
+};
+
+export default ListingCard;
