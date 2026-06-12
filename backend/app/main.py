@@ -32,6 +32,18 @@ async def on_startup():
     except Exception as e:
         print(f"Failed to seed listings on startup: {e}")
 
+from fastapi import WebSocket, WebSocketDisconnect
+from app.websocket import manager
+
+@app.websocket("/ws")
+async def websocket_endpoint(websocket: WebSocket):
+    await manager.connect(websocket)
+    try:
+        while True:
+            await websocket.receive_text()
+    except WebSocketDisconnect:
+        manager.disconnect(websocket)
+
 @app.get("/")
 def read_root():
     return {"message": "Welcome to the Airbnb Clone API. Access documentation at /docs"}

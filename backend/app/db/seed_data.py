@@ -508,7 +508,7 @@ SEED_LISTINGS = [
         "price": "From ₹1,240 / guest",
         "rating": 4.99,
         "images": [
-            "https://images.unsplash.com/photo-1562608284-e414c8567522?auto=format&fit=crop&w=800&q=80"
+            "https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=800&q=80"
         ],
         "description": "Taste Pav Bhaji, Vada Pav, and Bhel Puri while navigating historic markets.",
         "guests": 1,
@@ -516,7 +516,7 @@ SEED_LISTINGS = [
         "bathrooms": 0,
         "type": "Mumbai Street Food and Local Market Tour",
         "isGuestFavorite": False,
-        "image": "https://images.unsplash.com/photo-1562608284-e414c8567522?auto=format&fit=crop&w=800&q=80",
+        "image": "https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=800&q=80",
         "category": "experiences"
     },
     {
@@ -1208,5 +1208,395 @@ SEED_LISTINGS = [
         "isGuestFavorite": False,
         "image": "https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=800&q=80",
         "category": "delhi"
+    },
+
+    # 11. Airbnb Originals (7 experiences)
+    {
+        "title": "Ride the Tour de France route with Pierre Rolland",
+        "location": "Foix, France",
+        "price": "From ₹19,380 / guest",
+        "rating": 4.95,
+        "images": ["https://images.unsplash.com/photo-1541614101331-1a5a3a194e92?auto=format&fit=crop&w=800&q=80"],
+        "description": "Hosted by Pierre Rolland, former pro cyclist. Ride the legendary Pyrenean passes and experience the tour first hand.",
+        "guests": 1,
+        "bedrooms": 0,
+        "bathrooms": 0,
+        "type": "Ride the Tour de France route with Pierre Rolland",
+        "isGuestFavorite": False,
+        "image": "https://images.unsplash.com/photo-1541614101331-1a5a3a194e92?auto=format&fit=crop&w=800&q=80",
+        "category": "airbnb_originals",
+        "isExperience": True,
+        "hostName": "Pierre Rolland",
+        "highlights": [
+            {"title": "Meet your host", "description": "Meet Pierre in Foix and get briefed on the route."},
+            {"title": "The warm up ride", "description": "Ride 20km along the scenic valley road."},
+            {"title": "Col de Port Climb", "description": "Conquer the legendary 12km Category 2 climb."},
+            {"title": "Post-ride lunch", "description": "Traditional French recovery meal with local storytelling."}
+        ],
+        "slots": [
+            {"time": "Tomorrow, 13 June, 8:00 am - 2:00 pm", "spots": 12},
+            {"time": "Sunday, 14 June, 8:00 am - 2:00 pm", "spots": 12}
+        ]
+    },
+    {
+        "title": "Play with Presnel in the Kimpembe Cup",
+        "location": "Colombes, France",
+        "price": "From ₹6,645 / guest",
+        "rating": 4.98,
+        "images": ["https://images.unsplash.com/photo-1543326727-cf6c39e8f84c?auto=format&fit=crop&w=800&q=80"],
+        "description": "Join Presnel Kimpembe for an exclusive football tournament match in Paris.",
+        "guests": 1,
+        "bedrooms": 0,
+        "bathrooms": 0,
+        "type": "Play with Presnel in the Kimpembe Cup",
+        "isGuestFavorite": True,
+        "image": "https://images.unsplash.com/photo-1543326727-cf6c39e8f84c?auto=format&fit=crop&w=800&q=80",
+        "category": "airbnb_originals",
+        "isExperience": True,
+        "hostName": "Presnel Kimpembe",
+        "highlights": [
+            {"title": "Team briefing", "description": "Meet Presnel in the locker room and get your custom jersey."},
+            {"title": "Warm-up session", "description": "Professional training drill led by Presnel."},
+            {"title": "The Tournament", "description": "Play a 5-a-side match on the main pitch."},
+            {"title": "Trophy Ceremony", "description": "Awards and photo session with Presnel."}
+        ],
+        "slots": [
+            {"time": "Tomorrow, 13 June, 4:00 pm - 7:00 pm", "spots": 20},
+            {"time": "Sunday, 14 June, 4:00 pm - 7:00 pm", "spots": 20}
+        ]
+    },
+    {
+        "title": "Play a match with soccer pros in Miami Stadium",
+        "location": "Miami Gardens, United States",
+        "price": "From ₹23,919 / guest",
+        "rating": 4.97,
+        "images": ["https://images.unsplash.com/photo-1543326727-cf6c39e8f84c?auto=format&fit=crop&w=800&q=80"],
+        "description": "Get on the pitch and play an 11-a-side match alongside soccer legends.",
+        "guests": 1,
+        "bedrooms": 0,
+        "bathrooms": 0,
+        "type": "Play a match with soccer pros in Miami Stadium",
+        "isGuestFavorite": False,
+        "image": "https://images.unsplash.com/photo-1543326727-cf6c39e8f84c?auto=format&fit=crop&w=800&q=80",
+        "category": "airbnb_originals",
+        "isExperience": True,
+        "hostName": "Coach Leo",
+        "highlights": [
+            {"title": "Stadium walk-in", "description": "Walk through the tunnel onto the pitch."},
+            {"title": "Tactical board", "description": "Match strategy and team assignments."},
+            {"title": "The Big Game", "description": "Full 90-minute match under the stadium lights."},
+            {"title": "Press conference", "description": "Post-match interviews and celebrations."}
+        ],
+        "slots": [
+            {"time": "Tomorrow, 13 June, 6:00 pm - 9:00 pm", "spots": 22}
+        ]
+    },
+    {
+        "title": "Play a match with soccer pros in Toronto Stadium",
+        "location": "Toronto, Canada",
+        "price": "From ₹23,965 / guest",
+        "rating": 4.96,
+        "images": ["https://images.unsplash.com/photo-1543326727-cf6c39e8f84c?auto=format&fit=crop&w=800&q=80"],
+        "description": "An unforgettable match inside Toronto's iconic stadium with professional coaches.",
+        "guests": 1,
+        "bedrooms": 0,
+        "bathrooms": 0,
+        "type": "Play a match with soccer pros in Toronto Stadium",
+        "isGuestFavorite": False,
+        "image": "https://images.unsplash.com/photo-1543326727-cf6c39e8f84c?auto=format&fit=crop&w=800&q=80",
+        "category": "airbnb_originals",
+        "isExperience": True,
+        "hostName": "Coach Alex",
+        "highlights": [
+            {"title": "Arrival & Kit", "description": "Receive your matching team kit at the stadium reception."},
+            {"title": "Coaching masterclass", "description": "Pro-level skill drills and set-pieces."},
+            {"title": "The Match", "description": "Interactive match with professional guest players."}
+        ],
+        "slots": [
+            {"time": "Sunday, 14 June, 2:00 pm - 5:00 pm", "spots": 22}
+        ]
+    },
+    {
+        "title": "Watch party with Abby Wambach and Julie Foudy",
+        "location": "Los Angeles, United States",
+        "price": "From ₹4,784 / guest",
+        "rating": 5.0,
+        "images": ["https://images.unsplash.com/photo-1511193311914-0346f16efe90?auto=format&fit=crop&w=800&q=80"],
+        "description": "Join two legendary USWNT players for a watch party with food, drinks, and tactical insights.",
+        "guests": 1,
+        "bedrooms": 0,
+        "bathrooms": 0,
+        "type": "Watch party with Abby Wambach and Julie Foudy",
+        "isGuestFavorite": True,
+        "image": "https://images.unsplash.com/photo-1511193311914-0346f16efe90?auto=format&fit=crop&w=800&q=80",
+        "category": "airbnb_originals",
+        "isExperience": True,
+        "hostName": "Abby & Julie",
+        "highlights": [
+            {"title": "Pre-game lounge", "description": "Welcome drinks and meet-and-greet with Abby & Julie."},
+            {"title": "Match watch", "description": "Watch the big game with live commentary from the legends."},
+            {"title": "Q&A Session", "description": "Ask Abby and Julie about their legendary soccer careers."}
+        ],
+        "slots": [
+            {"time": "Tomorrow, 13 June, 7:00 pm - 10:00 pm", "spots": 50}
+        ]
+    },
+    {
+        "title": "FIFA World Cup 26TM fan night with Abby and Julie",
+        "location": "New York, United States",
+        "price": "From ₹4,784 / guest",
+        "rating": 5.0,
+        "images": ["https://images.unsplash.com/photo-1543326727-cf6c39e8f84c?auto=format&fit=crop&w=800&q=80"],
+        "description": "Celebrate the upcoming World Cup with custom merchandise, interactive games, and match predictions.",
+        "guests": 1,
+        "bedrooms": 0,
+        "bathrooms": 0,
+        "type": "FIFA World Cup 26TM fan night with Abby and Julie",
+        "isGuestFavorite": False,
+        "image": "https://images.unsplash.com/photo-1543326727-cf6c39e8f84c?auto=format&fit=crop&w=800&q=80",
+        "category": "airbnb_originals",
+        "isExperience": True,
+        "hostName": "Abby & Julie",
+        "highlights": [
+            {"title": "Merch giveaway", "description": "Get official fan gear and customized jerseys."},
+            {"title": "Trivia challenge", "description": "World cup trivia quiz with exclusive prizes."}
+        ],
+        "slots": [
+            {"time": "Tomorrow, 13 June, 5:00 pm - 8:00 pm", "spots": 40}
+        ]
+    },
+    {
+        "title": "Youth training day with soccer pro Christen Press",
+        "location": "Glendale, United States",
+        "price": "From ₹14,351 / guest",
+        "rating": 4.96,
+        "images": ["https://images.unsplash.com/photo-1543326727-cf6c39e8f84c?auto=format&fit=crop&w=800&q=80"],
+        "description": "Inspiring training camp for young players focusing on dribbling, passing, and mental game.",
+        "guests": 1,
+        "bedrooms": 0,
+        "bathrooms": 0,
+        "type": "Youth training day with soccer pro Christen Press",
+        "isGuestFavorite": True,
+        "image": "https://images.unsplash.com/photo-1543326727-cf6c39e8f84c?auto=format&fit=crop&w=800&q=80",
+        "category": "airbnb_originals",
+        "isExperience": True,
+        "hostName": "Christen Press",
+        "highlights": [
+            {"title": "Skills clinic", "description": "Learn Christen's signature ball control techniques."},
+            {"title": "Scrimmage", "description": "Guided match play with real-time feedback."}
+        ],
+        "slots": [
+            {"time": "Sunday, 14 June, 10:00 am - 1:00 pm", "spots": 30}
+        ]
+    },
+
+    # 12. Happening today in Mumbai (3 experiences)
+    {
+        "title": "Mumbai Local Train Rush Hour Challenge",
+        "location": "Mumbai, Maharashtra",
+        "price": "From ₹800 / guest",
+        "rating": 4.91,
+        "images": ["https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=800&q=80"],
+        "description": "Learn the secrets of navigating Mumbai's lifeline with a local guide.",
+        "guests": 1,
+        "bedrooms": 0,
+        "bathrooms": 0,
+        "type": "Mumbai Local Train Rush Hour Challenge",
+        "isGuestFavorite": False,
+        "image": "https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=800&q=80",
+        "category": "happening_today",
+        "isExperience": True,
+        "hostName": "Sameer",
+        "highlights": [
+            {"title": "Platform entry", "description": "Master ticketing and crowd navigation."},
+            {"title": "The Ride", "description": "Experience travel during peak office hours safely."}
+        ],
+        "slots": [
+            {"time": "Today, 6:00 pm - 7:30 pm", "spots": 8}
+        ]
+    },
+    {
+        "title": "South Mumbai Heritage Walk",
+        "location": "Mumbai, Maharashtra",
+        "price": "From ₹950 / guest",
+        "rating": 4.97,
+        "images": ["https://images.unsplash.com/photo-1598928506311-c55ded91a20c?auto=format&fit=crop&w=800&q=80"],
+        "description": "A history-rich walking tour of Colaba, CSMT, Fort, and Gothic architectural sites.",
+        "guests": 1,
+        "bedrooms": 0,
+        "bathrooms": 0,
+        "type": "South Mumbai Heritage Walk",
+        "isGuestFavorite": False,
+        "image": "https://images.unsplash.com/photo-1598928506311-c55ded91a20c?auto=format&fit=crop&w=800&q=80",
+        "category": "happening_today",
+        "isExperience": True,
+        "hostName": "Pooja",
+        "highlights": [
+            {"title": "Gateway of India", "description": "Learn the history of the Gateway and Taj Mahal Palace hotel."},
+            {"title": "Heritage architecture", "description": "Explore the majestic Victorian Gothic buildings."}
+        ],
+        "slots": [
+            {"time": "Today, 4:00 pm - 6:30 pm", "spots": 15}
+        ]
+    },
+    {
+        "title": "Secret Speakeasy Bar Crawl",
+        "location": "Mumbai, Maharashtra",
+        "price": "From ₹2,500 / guest",
+        "rating": 4.88,
+        "images": ["https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=800&q=80"],
+        "description": "Discover hidden cocktail dens and speakeasies tucked away in Mumbai's alleys.",
+        "guests": 1,
+        "bedrooms": 0,
+        "bathrooms": 0,
+        "type": "Secret Speakeasy Bar Crawl",
+        "isGuestFavorite": False,
+        "image": "https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=800&q=80",
+        "category": "happening_today",
+        "isExperience": True,
+        "hostName": "Karan",
+        "highlights": [
+            {"title": "Welcome Cocktail", "description": "First drink at our meeting point bar."},
+            {"title": "Hidden bars", "description": "Access 3 secret speakeasies with custom menus."}
+        ],
+        "slots": [
+            {"time": "Today, 9:00 pm - 12:00 am", "spots": 10}
+        ]
+    },
+
+    # 13. Experiences this weekend (5 experiences)
+    {
+        "title": "Mumbai Indian Home Cooking & Meal Experience",
+        "location": "Mumbai, Maharashtra",
+        "price": "From ₹4,500 / guest",
+        "rating": 5.0,
+        "images": ["https://images.unsplash.com/photo-1596797038530-2c107229654b?auto=format&fit=crop&w=800&q=80"],
+        "description": "Learn to cook authentic home-style Indian dishes in a cozy local family kitchen.",
+        "guests": 1,
+        "bedrooms": 0,
+        "bathrooms": 0,
+        "type": "Mumbai Indian Home Cooking & Meal Experience",
+        "isGuestFavorite": True,
+        "image": "https://images.unsplash.com/photo-1596797038530-2c107229654b?auto=format&fit=crop&w=800&q=80",
+        "category": "experiences_this_weekend",
+        "isExperience": True,
+        "hostName": "Kavita",
+        "highlights": [
+            {"title": "Spice masterclass", "description": "Learn the properties of traditional Indian spices."},
+            {"title": "Cooking session", "description": "Prepare 3 classic local recipes step-by-step."},
+            {"title": "The Feast", "description": "Sit down together and enjoy the delicious homemade meal."}
+        ],
+        "slots": [
+            {"time": "Tomorrow, 13 June, 11:30 am - 2:30 pm", "spots": 8},
+            {"time": "Sunday, 14 June, 11:30 am - 2:30 pm", "spots": 8}
+        ]
+    },
+    {
+        "title": "Mumbai sunrise markets - Flowers & fish tour",
+        "location": "Mumbai, Maharashtra",
+        "price": "From ₹1,450 / guest",
+        "rating": 5.0,
+        "images": ["https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=800&q=80"],
+        "description": "Navigate the vibrant flower market and Sassoon Docks at dawn.",
+        "guests": 1,
+        "bedrooms": 0,
+        "bathrooms": 0,
+        "type": "Mumbai sunrise markets - Flowers & fish tour",
+        "isGuestFavorite": True,
+        "image": "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=800&q=80",
+        "category": "experiences_this_weekend",
+        "isExperience": True,
+        "hostName": "Aditya",
+        "highlights": [
+            {"title": "Dadar Flower Market", "description": "Walk through columns of marigolds and roses."},
+            {"title": "Sassoon Dock", "description": "See the colorful fishing boats and morning auction."}
+        ],
+        "slots": [
+            {"time": "Tomorrow, 13 June, 5:30 am - 8:30 am", "spots": 12}
+        ]
+    },
+    {
+        "title": "Explore the Ancient Elephanta Caves All Inclusive",
+        "location": "Mumbai, Maharashtra",
+        "price": "From ₹4,999 / guest",
+        "rating": 4.94,
+        "images": [
+            "https://images.unsplash.com/photo-1605649487212-47bdab064df7?auto=format&fit=crop&w=800&q=80",
+            "https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=600&q=80",
+            "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=600&q=80",
+            "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=600&q=80",
+            "https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd?auto=format&fit=crop&w=600&q=80"
+        ],
+        "description": "Explore the Elephanta Caves on a scenic island filled with ancient rockcut temples and impressive Shiva sculptures, with all tickets included for a smooth and hasslefree experience.",
+        "guests": 1,
+        "bedrooms": 0,
+        "bathrooms": 0,
+        "type": "Explore the Ancient Elephanta Caves All Inclusive",
+        "isGuestFavorite": True,
+        "image": "https://images.unsplash.com/photo-1605649487212-47bdab064df7?auto=format&fit=crop&w=800&q=80",
+        "category": "experiences_this_weekend",
+        "isExperience": True,
+        "hostName": "Yash",
+        "highlights": [
+            {"title": "Ferry Ride To Elephanta Island", "description": "Meet The Guide at The PizzaExpress Cafe and Board the ferry to Elephanta Island from the Gateway of India."},
+            {"title": "Ride the toy train", "description": "Arrive at the island's base."},
+            {"title": "Explore the caves", "description": "Marvel at ancient carvings and sculptures."},
+            {"title": "Return to Mumbai", "description": "Sail back with new knowledge and memories."}
+        ],
+        "slots": [
+            {"time": "Tomorrow, 13 June, 8:30 am - 1:15 pm", "spots": 50},
+            {"time": "Tomorrow, 13 June, 9:00 am - 1:45 pm", "spots": 50},
+            {"time": "Tomorrow, 13 June, 9:30 am - 2:15 pm", "spots": 50},
+            {"time": "Tomorrow, 13 June, 10:00 am - 2:45 pm", "spots": 50},
+            {"time": "Tomorrow, 13 June, 10:30 am - 3:15 pm", "spots": 50}
+        ]
+    },
+    {
+        "title": "Mumbai Street Food and Night Market",
+        "location": "Mumbai, Maharashtra",
+        "price": "From ₹500 / guest",
+        "rating": 4.92,
+        "images": ["https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=800&q=80"],
+        "description": "Eat the best Pav Bhaji, Kebabs, and Jalebi in the bustling streets of Mohammad Ali Road.",
+        "guests": 1,
+        "bedrooms": 0,
+        "bathrooms": 0,
+        "type": "Mumbai Street Food and Night Market",
+        "isGuestFavorite": False,
+        "image": "https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=800&q=80",
+        "category": "experiences_this_weekend",
+        "isExperience": True,
+        "hostName": "Farhan",
+        "highlights": [
+            {"title": "Kebab sampling", "description": "Taste juicy seekh kebabs directly from charcoal grills."},
+            {"title": "Sweet finish", "description": "Try hot crispy jalebis and rabdi."}
+        ],
+        "slots": [
+            {"time": "Tomorrow, 13 June, 8:00 pm - 11:00 pm", "spots": 15}
+        ]
+    },
+    {
+        "title": "Elephanta Caves & A Secret 1930s Bar Experience",
+        "location": "Mumbai, Maharashtra",
+        "price": "From ₹9,999 / guest",
+        "rating": 4.99,
+        "images": ["https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=800&q=80"],
+        "description": "A premium caves exploration followed by custom cocktails at a secret jazz bar.",
+        "guests": 1,
+        "bedrooms": 0,
+        "bathrooms": 0,
+        "type": "Elephanta Caves & A Secret 1930s Bar Experience",
+        "isGuestFavorite": True,
+        "image": "https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=800&q=80",
+        "category": "experiences_this_weekend",
+        "isExperience": True,
+        "hostName": "Vikram",
+        "highlights": [
+            {"title": "VIP Cave Access", "description": "Private guide and premium ferry ride to the caves."},
+            {"title": "Speakeasy Lounge", "description": "Jazz and crafted cocktails inspired by 1930s Bombay."}
+        ],
+        "slots": [
+            {"time": "Sunday, 14 June, 2:00 pm - 8:00 pm", "spots": 10}
+        ]
     }
 ]

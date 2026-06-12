@@ -76,8 +76,31 @@ async def create_listing(listing: ListingCreate):
 
 @router.post("/seed", status_code=status.HTTP_201_CREATED)
 async def seed_listings():
-    # Clear existing listings and insert fresh 21+ listings
+    # Clear existing listings and insert fresh listings
     await listings_collection.delete_many({})
+    
+    # Auto-populate experience fields if not present
+    for listing in SEED_LISTINGS:
+        if (
+            listing.get("category") in ["experiences", "airbnb_originals", "happening_today", "experiences_this_weekend"]
+            or "From" in str(listing.get("price"))
+        ):
+            listing["isExperience"] = True
+            if "hostName" not in listing or not listing["hostName"]:
+                listing["hostName"] = "Yash"
+            if "slots" not in listing or not listing["slots"]:
+                listing["slots"] = [
+                    {"time": "Tomorrow, 13 June, 8:30 am - 1:15 pm", "spots": 50},
+                    {"time": "Tomorrow, 13 June, 10:00 am - 2:45 pm", "spots": 50}
+                ]
+            if "highlights" not in listing or not listing["highlights"]:
+                listing["highlights"] = [
+                    {"title": "Guided Tour", "description": "A fully guided tour with a certified local host."},
+                    {"title": "Transport Included", "description": "All local transport, ferry tickets, or entry fees covered."}
+                ]
+        else:
+            listing["isExperience"] = False
+            
     result = await listings_collection.insert_many(SEED_LISTINGS)
     return {"message": f"Successfully seeded {len(result.inserted_ids)} listings."}
 

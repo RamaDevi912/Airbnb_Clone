@@ -13,14 +13,20 @@ const ListingCard = ({ listing }) => {
   };
 
   const listingId = id || _id;
+  const isExperience = listing.isExperience || ['experiences', 'airbnb_originals', 'happening_today', 'experiences_this_weekend'].includes(listing.category);
+  const isService = listing.category === 'Photography' || listing.isService;
+  const targetPath = isService 
+    ? `/service/${listingId}` 
+    : (isExperience ? `/experience/${listingId}` : `/listing/${listingId}`);
+  const displayTitle = listing.title || type;
 
   return (
-    <Link to={`/listing/${listingId}`} className="listing-card-link">
+    <Link to={targetPath} className="listing-card-link">
       <div className="listing-card">
 
         {/* IMAGE */}
         <div className="image-container">
-          <img src={image} alt={type} className="listing-image" />
+          <img src={image} alt={displayTitle} className="listing-image" />
 
           {isGuestFavorite && (
             <div className="guest-favorite-badge">
@@ -44,7 +50,7 @@ const ListingCard = ({ listing }) => {
         {/* DETAILS */}
         <div className="listing-details">
           <div className="listing-header">
-            <h3 className="listing-title">{type}</h3>
+            <h3 className="listing-title">{displayTitle}</h3>
 
             <span className="listing-rating-inline">
               <Star size={12} fill="currentColor" />

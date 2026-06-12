@@ -20,6 +20,12 @@ class ListingModel(BaseModel):
     isGuestFavorite: Optional[bool] = False
     image: Optional[str] = None
     category: Optional[str] = None
+    
+    # Experience-specific fields
+    isExperience: Optional[bool] = False
+    hostName: Optional[str] = "Yash"
+    highlights: Optional[List[dict]] = None
+    slots: Optional[List[dict]] = None
 
     model_config = {
         "populate_by_name": True,
